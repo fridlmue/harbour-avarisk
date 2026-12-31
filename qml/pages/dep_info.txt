@@ -1,4 +1,3 @@
 used versions:
-pytz: pytz-2021.03
-dateutil: dateutil-2.8.2
-
+pyAvaCore: d550e4858403bd9e0a8fbb2bb8f1f997649a24f3
+eaws-regions: fa11ed45c201f3b70fcbb085ad6e24986a72cce9

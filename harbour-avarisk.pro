@@ -24,24 +24,13 @@ DISTFILES += qml/harbour-avarisk.qml \
     qml/pages/BulletinView.qml \
     qml/pages/Education.qml \
     qml/pages/FirstPage.qml \
-    qml/pages/SecondPage.qml \
     qml/pages/WebViewPage.qml \
-    qml/pages/avacore/__init__.py \
-    qml/pages/avacore/__main__.py \
-    qml/pages/avacore/avacore/__init__.py \
-    qml/pages/avacore/avacore/__main__.py \
-    qml/pages/avacore/avacore/png/__init__.py \
-    qml/pages/avacore/avacore/png/png.py \
-    qml/pages/avacore/avacore/pyAvaCore.py \
-    qml/pages/avacore/png/__init__.py \
-    qml/pages/avacore/png/png.py \
-    qml/pages/avacore/pyAvaCore.py \
-    qml/pages/external_avacore/__init__.py \
-    qml/pages/external_avacore/__main__.py \
-    qml/pages/external_avacore/png/__init__.py \
-    qml/pages/external_avacore/png/png.py \
-    qml/pages/external_avacore/pyAvaCore.py \
-    qml/pages/qmldir \
+    qml/pages/TextSection.qml \
+    qml/pages/pyCore.py \
+    qml/pages/regions.py \
+    qml/pages/avacore/*.py \
+    qml/pages/avacore/*.json \
+    qml/pages/avacore/png/*.py \
     res/avalanche-situations/drifting_snow.png \
     res/avalanche-situations/favourable_situation.png \
     res/avalanche-situations/gliding_snow.png \

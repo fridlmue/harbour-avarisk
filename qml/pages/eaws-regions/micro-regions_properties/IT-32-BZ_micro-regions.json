@@ -1,0 +1,458 @@
+[
+  {
+    "id": "IT-32-BZ-17",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      11.1772,
+      46.2187,
+      11.6063,
+      46.4951
+    ]
+  },
+  {
+    "id": "IT-32-BZ-18",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      11.3894,
+      46.4047,
+      11.9652,
+      46.8153
+    ]
+  },
+  {
+    "id": "IT-32-BZ-05",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      11.4315,
+      46.8837,
+      12.2407,
+      47.0924
+    ]
+  },
+  {
+    "id": "IT-32-BZ-04",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      11.0975,
+      46.8108,
+      11.508,
+      47.0111
+    ]
+  },
+  {
+    "id": "IT-32-BZ-08",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      11.1438,
+      46.4728,
+      11.6592,
+      46.8842
+    ]
+  },
+  {
+    "id": "IT-32-BZ-01",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      10.3847,
+      46.6329,
+      10.5447,
+      46.8589
+    ]
+  },
+  {
+    "id": "IT-32-BZ-02",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      10.5041,
+      46.6533,
+      10.764,
+      46.8755
+    ]
+  },
+  {
+    "id": "IT-32-BZ-03",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      10.7016,
+      46.704,
+      11.0263,
+      46.7965
+    ]
+  },
+  {
+    "id": "IT-32-BZ-07",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": "2022-10-01",
+    "bbox": [
+      10.917,
+      46.6458,
+      11.243,
+      46.9084
+    ]
+  },
+  {
+    "id": "IT-32-BZ-07-01",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      10.917,
+      46.7027,
+      11.1665,
+      46.9084
+    ]
+  },
+  {
+    "id": "IT-32-BZ-19",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      11.863,
+      46.5352,
+      12.2348,
+      46.7979
+    ]
+  },
+  {
+    "id": "IT-32-BZ-13",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      12.029,
+      46.7243,
+      12.3705,
+      46.8906
+    ]
+  },
+  {
+    "id": "IT-32-BZ-12",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      11.9225,
+      46.7724,
+      12.2005,
+      46.9855
+    ]
+  },
+  {
+    "id": "IT-32-BZ-17",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.1772,
+      46.2187,
+      11.4921,
+      46.4973
+    ]
+  },
+  {
+    "id": "IT-32-BZ-05-01",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.4315,
+      46.8837,
+      11.7469,
+      47.0133
+    ]
+  },
+  {
+    "id": "IT-32-BZ-04-02",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.1665,
+      46.8108,
+      11.4243,
+      46.9263
+    ]
+  },
+  {
+    "id": "IT-32-BZ-08-03",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.1438,
+      46.4728,
+      11.5672,
+      46.6851
+    ]
+  },
+  {
+    "id": "IT-32-BZ-16",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      11.1083,
+      46.2339,
+      11.3153,
+      46.601
+    ]
+  },
+  {
+    "id": "IT-32-BZ-15",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      10.6035,
+      46.4364,
+      11.1857,
+      46.6813
+    ]
+  },
+  {
+    "id": "IT-32-BZ-01-02",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      10.3847,
+      46.6329,
+      10.5447,
+      46.7538
+    ]
+  },
+  {
+    "id": "IT-32-BZ-14",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      10.4531,
+      46.4649,
+      10.8375,
+      46.6715
+    ]
+  },
+  {
+    "id": "IT-32-BZ-07-02",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      10.917,
+      46.6458,
+      11.243,
+      46.8291
+    ]
+  },
+  {
+    "id": "IT-32-BZ-02-02",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      10.5222,
+      46.6533,
+      10.7032,
+      46.8045
+    ]
+  },
+  {
+    "id": "IT-32-BZ-20",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      12.1922,
+      46.5943,
+      12.4799,
+      46.7408
+    ]
+  },
+  {
+    "id": "IT-32-BZ-03",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      10.7016,
+      46.704,
+      10.9505,
+      46.7965
+    ]
+  },
+  {
+    "id": "IT-32-BZ-11",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      11.9198,
+      46.9134,
+      12.1473,
+      47.0448
+    ]
+  },
+  {
+    "id": "IT-32-BZ-10",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      11.6872,
+      46.7841,
+      11.9635,
+      46.9557
+    ]
+  },
+  {
+    "id": "IT-32-BZ-09",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      11.4489,
+      46.7658,
+      11.7289,
+      46.9487
+    ]
+  },
+  {
+    "id": "IT-32-BZ-02-01",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      10.5041,
+      46.7506,
+      10.764,
+      46.8755
+    ]
+  },
+  {
+    "id": "IT-32-BZ-01-01",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      10.4232,
+      46.7398,
+      10.534,
+      46.8589
+    ]
+  },
+  {
+    "id": "IT-32-BZ-06",
+    "outline": "IT-32-BZ",
+    "start_date": null,
+    "end_date": null,
+    "bbox": [
+      10.5721,
+      46.6104,
+      10.977,
+      46.7436
+    ]
+  },
+  {
+    "id": "IT-32-BZ-18-02",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.4479,
+      46.3445,
+      11.9652,
+      46.7036
+    ]
+  },
+  {
+    "id": "IT-32-BZ-04-01",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.0975,
+      46.8291,
+      11.508,
+      47.0111
+    ]
+  },
+  {
+    "id": "IT-32-BZ-08-02",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.3358,
+      46.5976,
+      11.6592,
+      46.8842
+    ]
+  },
+  {
+    "id": "IT-32-BZ-08-01",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.1701,
+      46.6657,
+      11.4434,
+      46.8841
+    ]
+  },
+  {
+    "id": "IT-32-BZ-18-01",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.5934,
+      46.6347,
+      11.8909,
+      46.8153
+    ]
+  },
+  {
+    "id": "IT-32-BZ-05-02",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      11.6889,
+      46.9156,
+      12.0694,
+      47.0601
+    ]
+  },
+  {
+    "id": "IT-32-BZ-05-03",
+    "outline": "IT-32-BZ",
+    "start_date": "2022-10-01",
+    "end_date": null,
+    "bbox": [
+      12.0593,
+      47.0184,
+      12.2407,
+      47.0924
+    ]
+  }
+]

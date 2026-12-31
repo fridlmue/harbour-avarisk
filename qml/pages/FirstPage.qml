@@ -17,7 +17,7 @@ import QtQuick 2.2
 import Sailfish.Silica 1.0
 import QtPositioning 5.4
 import org.freedesktop.contextkit 1.0
-import "RegionList"
+import io.thp.pyotherside 1.5
 
 Page {
 
@@ -107,7 +107,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndCarinthia
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCarinthia, "country": qsTr("Austria"), "macroRegion": qsTr("Carinthia")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-02", "country": qsTr("Austria"), "macroRegion": qsTr("Carinthia")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -119,7 +119,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndNiederoestereich
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListNiederoestereich, "country": qsTr("Austria"), "macroRegion": qsTr("Niederösterreich")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-03", "country": qsTr("Austria"), "macroRegion": qsTr("Niederösterreich")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -131,7 +131,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndOberoesterreich
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListOberoestereich, "country": qsTr("Austria"), "macroRegion": qsTr("Oberösterreich")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-04", "country": qsTr("Austria"), "macroRegion": qsTr("Oberösterreich")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -143,7 +143,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndSalzburg
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListSalzburg, "country": qsTr("Austria"), "macroRegion": qsTr("Salzburg")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-05", "country": qsTr("Austria"), "macroRegion": qsTr("Salzburg")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -155,7 +155,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndSteiermark
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListSteiermark, "country": qsTr("Austria"), "macroRegion": qsTr("Styria")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-06", "country": qsTr("Austria"), "macroRegion": qsTr("Styria")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -167,7 +167,7 @@ Page {
 
                         BackgroundItem {
                             id: bgndTyrol
-                            onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListTyrol, "country": qsTr("Austria"), "macroRegion": qsTr("Tyrol")})
+                            onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-07", "country": qsTr("Austria"), "macroRegion": qsTr("Tyrol")})
 
                             Label {
                                 x: Theme.horizontalPageMargin
@@ -179,7 +179,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndVorarlberg
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListVorarlberg, "country": qsTr("Austria"), "macroRegion": qsTr("Vorarlberg")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-08", "country": qsTr("Austria"), "macroRegion": qsTr("Vorarlberg")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -200,7 +200,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndAlpesDuNord
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListFrAlpesDuNord, "country": qsTr("France"), "macroRegion": qsTr("Alpes du Nord")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "FR-06", "FR-07", "FR-08", "FR-09", "FR-10", "FR-11", "FR-12", "FR-14", "FR-15"], "country": qsTr("France"), "macroRegion": qsTr("Alpes du Nord")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -212,7 +212,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndAlpesDuSud
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListFrAlpesDuSud, "country": qsTr("France"), "macroRegion": qsTr("Alpes du Sud")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-13", "FR-16", "FR-17", "FR-18", "FR-19", "FR-20", "FR-21", "FR-22", "FR-23"], "country": qsTr("France"), "macroRegion": qsTr("Alpes du Sud")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -224,7 +224,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndPyrenees
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListFrPyrenees, "country": qsTr("France"), "macroRegion": qsTr("Pyrenees")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-6", "FR-7"], "country": qsTr("France"), "macroRegion": qsTr("Pyrenees")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -236,7 +236,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndCorse
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListFrCorse, "country": qsTr("France"), "macroRegion": qsTr("Corse")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-4"], "country": qsTr("France"), "macroRegion": qsTr("Corse")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -258,7 +258,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndBavaria
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListBavaria, "country": qsTr("Germany"), "macroRegion": qsTr("Bavaria")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "DE-BY", "country": qsTr("Germany"), "macroRegion": qsTr("Bavaria")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -279,7 +279,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndSTyrol
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListSTyrol, "country": qsTr("Italy"), "macroRegion": qsTr("South Tyrol")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "IT-32-BZ", "country": qsTr("Italy"), "macroRegion": qsTr("South Tyrol")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -291,7 +291,7 @@ Page {
 
                         BackgroundItem {
                              id: bgndTrentino
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListTrentino, "country": qsTr("Italy"), "macroRegion": qsTr("Trentino")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "IT-32-TN", "country": qsTr("Italy"), "macroRegion": qsTr("Trentino")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -300,19 +300,18 @@ Page {
                                  color: bgndTrentino.highlighted ? Theme.highlightColor : Theme.primaryColor
                              }
                          }
-/*
+
                         BackgroundItem {
                              id: bgndVeneto
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListVeneto, "country": qsTr("Italy"), "macroRegion": qsTr("Veneto")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "IT-34", "country": qsTr("Italy"), "macroRegion": qsTr("Veneto")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
                                  text: qsTr("Veneto")
                                  anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndTrentino.highlighted ? Theme.highlightColor : Theme.primaryColor
+                                 color: bgndVeneto.highlighted ? Theme.highlightColor : Theme.primaryColor
                              }
                          }
-                         */
                     }
                 }
 
@@ -326,7 +325,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndSi
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListSi, "country": qsTr("Slovenia"), "macroRegion": qsTr("Slovenia")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "SI", "country": qsTr("Slovenia"), "macroRegion": qsTr("Slovenia")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -348,7 +347,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndNorway
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListNorway, "country": qsTr("Norway"), "macroRegion": qsTr("Norway")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "NO", "country": qsTr("Norway"), "macroRegion": qsTr("Norway")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -370,7 +369,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndAran
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListAran, "country": qsTr("Spain"), "macroRegion": qsTr("Val d'Aran")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "ES-CT-L", "country": qsTr("Spain"), "macroRegion": qsTr("Val d'Aran")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -392,7 +391,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndCHBEA
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHBEA, "country": qsTr("Switzerland"), "macroRegion": qsTr("Bernese and Fribourg Alps")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-112", "CH-12"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Bernese and Fribourg Alps")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -403,7 +402,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHZAN
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHZAN, "country": qsTr("Switzerland"), "macroRegion": qsTr("central part of the Northern flank of the Alps")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-2"], "country": qsTr("Switzerland"), "macroRegion": qsTr("central part of the Northern flank of the Alps")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -414,7 +413,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHOAN
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHOAN, "country": qsTr("Switzerland"), "macroRegion": qsTr("Eastern part of the Northern flank")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-31", "CH-32"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Eastern part of the Northern flank")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -425,7 +424,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHUWW
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHUWW, "country": qsTr("Switzerland"), "macroRegion": qsTr("lower Valais and Vaud Alps")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-111", "CH-13", "CH-41"], "country": qsTr("Switzerland"), "macroRegion": qsTr("lower Valais and Vaud Alps")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -436,7 +435,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHOW
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHOW, "country": qsTr("Switzerland"), "macroRegion": qsTr("Upper Valais")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-42"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Upper Valais")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -447,7 +446,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHNB
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHNB, "country": qsTr("Switzerland"), "macroRegion": qsTr("northern and central Grisons")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-5"], "country": qsTr("Switzerland"), "macroRegion": qsTr("northern and central Grisons")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -458,7 +457,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHTES
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHTES, "country": qsTr("Switzerland"), "macroRegion": qsTr("Ticino and Moesano")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-6"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Ticino and Moesano")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -469,7 +468,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHENG
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHENG, "country": qsTr("Switzerland"), "macroRegion": qsTr("Engadine and southern valleys")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-7"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Engadine and southern valleys")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -480,7 +479,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHJUR
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHJUR, "country": qsTr("Switzerland"), "macroRegion": qsTr("Jura")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-8"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Jura")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -491,7 +490,7 @@ Page {
                          }
                         BackgroundItem {
                              id: bgndCHMittelland
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListCHMittelland, "country": qsTr("Switzerland"), "macroRegion": qsTr("Mittelland")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-9"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Mittelland")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -514,7 +513,7 @@ Page {
                         width: parent.width
                         BackgroundItem {
                              id: bgndLiechtenstein
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"regionList": RegionList.regionListLiechtenstein, "country": qsTr("Liechtenstein"), "macroRegion": qsTr("Lichtenstein")})
+                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-33"], "country": qsTr("Liechtenstein"), "macroRegion": qsTr("Lichtenstein")})
 
                              Label {
                                  x: Theme.horizontalPageMargin
@@ -557,7 +556,7 @@ Page {
                     width: parent.width * 1 / 3
                     // height: 3 * width * sourceSize.height / sourceSize.width
                     onPressed: {
-                        pageStack.push(Qt.resolvedUrl("BulletinView.qml"), {"regionID": determined_region_id, "regionName": determined_region_name, "country": "tbd_1", "macroRegion": "tbd_2", "connection": connection, "pm_only": false})
+                        pageStack.push(Qt.resolvedUrl("BulletinView.qml"), {"regionID": determined_region_id, "regionName": determined_region_name, "country": "tbd_1", "macroRegion": "tbd_2", "connection": connection})
                     }
                 }
 
@@ -599,23 +598,28 @@ Page {
         xhr.open('GET', url, true);
         xhr.send('');
     }
-    function getRegionNameFromId(RegionID) {
-        var xhr = new XMLHttpRequest;
-        xhr.onreadystatechange = function () {
-            if(xhr.readyState === XMLHttpRequest.DONE){
-                var d = JSON.parse(xhr.responseText);
-                if (RegionID != 'na') {
-                    var region_name = String(d[String(RegionID)])
-                    determined_region_id = RegionID
-                    determined_region_name = region_name;
-                    requestDetermined.enabled = true;
-                 } else {
-                    determined_region_name = qsTr("Couldn't resolve Region");
-                }
 
+    function getRegionNameFromId(RegionID) {
+        python.call('regions.get_name', [String(RegionID), Qt.locale().name], function(name) {
+            if (name) {
+                determined_region_id = RegionID
+                determined_region_name = name
+                requestDetermined.enabled = true
+            } else {
+                determined_region_name = qsTr("Couldn't resolve Region")
+                requestDetermined.enabled = false
             }
+        })
+    }
+
+    Python {
+        id: python
+
+        Component.onCompleted: {
+            addImportPath(Qt.resolvedUrl('.'))
+            importModule('regions', function () {})
         }
-        xhr.open('GET', 'micro-regions_names/'+Qt.locale().name.substring(0,2)+'.json');
-        xhr.send('');
+
+        onError: console.log('python error: ' + traceback)
     }
 }

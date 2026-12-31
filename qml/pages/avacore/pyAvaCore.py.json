@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "AD",
+    "aws": [
+      {
+        "name": "SMA",
+        "url": {
+          "fr": "http://www.meteo.ad/fr/etatneige",
+          "en": "https://www.meteo.ad/en/snowstate",
+          "es": "https://www.meteo.ad/es/estadonieve",
+          "api": "https://www.meteo.ad/xml/neige.xml",
+          "twitter": "https://twitter.com/MeteoAnd_OECC",
+          "youtube": "https://www.youtube.com/channel/UCVC31YuG1kjqUpvRt2AKr4w"
+        }
+      }
+    ],
+    "bbox": [
+      1.4214,
+      42.4364,
+      1.7817,
+      42.656
+    ]
+  },
+  {
+    "id": "AT-02",
+    "aws": [
+      {
+        "name": "LWD Kärnten",
+        "url": {
+          "de": "https://lawinenwarndienst.ktn.gv.at",
+          "en": "https://lawinenwarndienst.ktn.gv.at/?lang=en",
+          "api": "https://avalanche.report/bulletins/latest/{region}_{lang}_CAAMLv6.json",
+          "api:date": "https://avalanche.report/bulletins/{date}/{date}_{region}_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr",
+            "es",
+            "ca",
+            "oc",
+            "sl"
+          ],
+          "mail": "mailto:lawine@ktn.gv.at",
+          "facebook": "https://www.facebook.com/Lawinenwarndienst-Krnten-182262981858129/"
+        }
+      }
+    ],
+    "bbox": [
+      12.6561,
+      46.3723,
+      15.0655,
+      47.1305
+    ]
+  },
+  {
+    "id": "AT-03",
+    "aws": [
+      {
+        "name": "LWD Niederösterreich",
+        "url": {
+          "de": "https://www.lawinenwarndienst-niederoesterreich.at",
+          "api": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_{lang}_CAAMLv6.json",
+          "api:date": "https://static.at-03.lawinen-warnung.eu/bulletins/{date}/{date}_AT-03_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de"
+          ],
+          "mail": "mailto:lwd@lawinenwarndienst-niederoesterreich.at"
+        }
+      }
+    ],
+    "bbox": [
+      14.47,
+      47.4223,
+      16.3724,
+      48.1689
+    ]
+  },
+  {
+    "id": "AT-04",
+    "aws": [
+      {
+        "name": "LWD Oberösterreich",
+        "url": {
+          "de": "https://oberoesterreich.avalanche-warnings.eu",
+          "api": "https://static.at-04.lawinen-warnung.eu/bulletins/latest/AT-04_{lang}_CAAMLv6.json",
+          "api:date": "https://static.at-04.lawinen-warnung.eu/bulletins/{date}/{date}_AT-04_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de"
+          ],
+          "mail": "mailto:lawinenwarndienst.post@ooe.gv.at",
+          "facebook": "https://www.facebook.com/lawinenwarndienst.oberosterreich/",
+          "twitter": "https://twitter.com/lwdooe"
+        }
+      }
+    ],
+    "bbox": [
+      13.4367,
+      47.4627,
+      14.7722,
+      48.0272
+    ]
+  },
+  {
+    "id": "AT-05",
+    "aws": [
+      {
+        "name": "LWD Salzburg",
+        "url": {
+          "en": "https://lawine.salzburg.at/en",
+          "de": "https://lawine.salzburg.at",
+          "api": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_{lang}_CAAMLv6.json",
+          "api:date": "https://static.at-05.lawinen-warnung.eu/bulletins/{date}/{date}_AT-05_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de"
+          ],
+          "mail": "mailto:lawine@salzburg.gv.at",
+          "facebook": "https://www.facebook.com/LWDSalzburg/",
+          "twitter": "https://twitter.com/LWDSalzburg"
+        }
+      }
+    ],
+    "bbox": [
+      12.0766,
+      46.9439,
+      13.9959,
+      47.8263
+    ]
+  },
+  {
+    "id": "AT-06",
+    "aws": [
+      {
+        "name": "LWD Steiermark",
+        "url": {
+          "de": "https://www.lawine-steiermark.at",
+          "api": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_{lang}_CAAMLv6.json",
+          "api:date": "https://static.at-06.lawinen-warnung.eu/bulletins/{date}/{date}_AT-06_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it"
+          ],
+          "mail": "mailto:lawine@lawine-steiermark.at",
+          "facebook": "https://www.facebook.com/LawinenwarndienstSteiermark/"
+        }
+      }
+    ],
+    "bbox": [
+      13.5642,
+      46.6444,
+      16.1713,
+      47.8277
+    ]
+  },
+  {
+    "id": "AT-07",
+    "aws": [
+      {
+        "name": "LWD Tirol",
+        "url": {
+          "en": "https://avalanche.report",
+          "de": "https://lawinen.report",
+          "it": "https://valanghe.report",
+          "oc": "https://oc.avalanche.report",
+          "ca": "https://ca.avalanche.report",
+          "es": "https://es.avalanche.report",
+          "fr": "https://fr.avalanche.report",
+          "sl": "https://sl.avalanche.report",
+          "api": "https://avalanche.report/bulletins/latest/AT-07_{lang}_CAAMLv6.json",
+          "api:date": "https://avalanche.report/bulletins/{date}/{date}_AT-07_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr",
+            "es",
+            "ca",
+            "oc",
+            "sl"
+          ],
+          "mail": "mailto:lawine@tirol.gv.at",
+          "telegram:de": "https://t.me/lawinenwarndienst_tirol",
+          "telegram:it": "https://t.me/servizio_valanghe_tirolo",
+          "telegram:en": "https://t.me/avalanche_warning_service_tirol",
+          "whatsapp:de": "https://whatsapp.com/channel/0029Vb9EFivJUM2ShOiocj3h",
+          "whatsapp:it": "https://whatsapp.com/channel/0029VbAybBt8vd1XOKzGPN2S",
+          "whatsapp:en": "https://whatsapp.com/channel/0029Vb5ry3RDOQIZDZuS3p26",
+          "facebook": "https://www.facebook.com/lawinenwarndienst/",
+          "instagram": "https://www.instagram.com/lawinenwarndienst_tirol/",
+          "youtube": "https://www.youtube.com/channel/UC3H4Xqv_wfHajvogV3ooYdQ"
+        }
+      }
+    ],
+    "bbox": [
+      10.0979,
+      46.6514,
+      12.9634,
+      47.7432
+    ]
+  },
+  {
+    "id": "AT-08",
+    "aws": [
+      {
+        "name": "LWD Vorarlberg",
+        "url": {
+          "en": "https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_en.html",
+          "de": "https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_de.html",
+          "api": "https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_{lang}_CAAMLv6.json",
+          "api:date": "https://static.at-08.lawinen-warnung.eu/bulletins/{date}/{date}_AT-08_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de"
+          ],
+          "mail": "mailto:lawinenwarndienst@lwz-vorarlberg.at",
+          "facebook": "https://www.facebook.com/lwzvorarlberg/",
+          "twitter": "https://twitter.com/lwzvorarlberg",
+          "instagram": "https://www.instagram.com/lwzvorarlberg/"
+        }
+      }
+    ],
+    "bbox": [
+      9.5308,
+      46.8409,
+      10.2371,
+      47.5963
+    ]
+  },
+  {
+    "id": "CH",
+    "aws": [
+      {
+        "name": "SLF",
+        "url": {
+          "en": "https://whiterisk.ch/en/conditions",
+          "de": "https://whiterisk.ch/de/conditions",
+          "fr": "https://whiterisk.ch/fr/conditions",
+          "it": "https://whiterisk.ch/it/conditions",
+          "api": "https://aws.slf.ch/api/bulletin/caaml/{lang}/json",
+          "api:date": "https://aws.slf.ch/api/bulletin/caaml/{lang}/json?activeAt={date}T12:00:00.000Z",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr"
+          ],
+          "mail": "mailto:bulletin@slf.ch",
+          "facebook": "https://www.facebook.com/whiterisk/",
+          "twitter": "https://twitter.com/wsl_research",
+          "instagram": "https://www.instagram.com/whiteriskslf/?hl=de",
+          "youtube": "https://www.youtube.com/user/WSLForschung"
+        }
+      }
+    ],
+    "bbox": [
+      5.9561,
+      45.8184,
+      10.4916,
+      47.8074
+    ]
+  },
+  {
+    "id": "CZ",
+    "aws": [
+      {
+        "name": "HS CR",
+        "url": {
+          "cs": "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved",
+          "api": "https://www.horskasluzba.cz/cz/avalanche-json"
+        }
+      }
+    ],
+    "bbox": [
+      15.3558,
+      49.8817,
+      17.6355,
+      50.8079
+    ]
+  },
+  {
+    "id": "DE-BY",
+    "aws": [
+      {
+        "name": "LWD Bayern",
+        "url": {
+          "de": "https://lawinenwarndienst.bayern.de/",
+          "api": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_{lang}_CAAMLv6.json",
+          "api:date": "https://static.de-by.lawinen-warnung.eu/bulletins/{date}/{date}_DE-BY_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de"
+          ],
+          "mail": "mailto:lawinenwarnzentrale@lfu.bayern.de",
+          "facebook": "https://www.facebook.com/lawinenwarndienst.bayern/"
+        }
+      }
+    ],
+    "bbox": [
+      9.9656,
+      47.2702,
+      13.0982,
+      47.8283
+    ]
+  },
+  {
+    "id": "ES-AR",
+    "aws": [
+      {
+        "name": "Aludes Aragón, Gobierno Aragón",
+        "url": {
+          "es": "https://aludes.aragon.es/",
+          "api": "https://static-aludes.aragon.es/bulletins/latest/{region}_{lang}_CAAMLv6.json",
+          "api:date": "https://static-aludes.aragon.es/bulletins/{date}/{date}_{region}_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr",
+            "es",
+            "ca",
+            "oc"
+          ]
+        }
+      }
+    ],
+    "bbox": [
+      -0.8586,
+      42.458,
+      0.7665,
+      42.9259
+    ]
+  },
+  {
+    "id": "ES-CT-L",
+    "aws": [
+      {
+        "name": "Centre de Lauegi d'Aran",
+        "url": {
+          "oc": "https://lauegi.report/oc",
+          "ca": "https://lauegi.report/ca",
+          "es": "https://lauegi.report/es",
+          "en": "https://lauegi.report/en",
+          "it": "https://lauegi.report/it",
+          "fr": "https://lauegi.report/fr",
+          "de": "https://lauegi.report/de",
+          "api": "https://static.lauegi.report/albina_files/latest/ES-CT-L_{lang}_CAAMLv6.json",
+          "api:date": "https://static.lauegi.report/albina_files/{date}/{date}_ES-CT-L_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr",
+            "es",
+            "ca",
+            "oc"
+          ],
+          "mail": "mailto:lauegi@aran.org",
+          "facebook": "https://www.facebook.com/centrelauegiaran",
+          "twitter": "https://twitter.com/lauegi",
+          "instagram": "https://www.instagram.com/centredelauegi/",
+          "youtube": "https://www.youtube.com/user/centrelauegi"
+        }
+      }
+    ],
+    "bbox": [
+      0.6397,
+      42.5895,
+      1.0375,
+      42.8614
+    ]
+  },
+  {
+    "id": "ES-CT",
+    "aws": [
+      {
+        "name": "ICGC",
+        "url": {
+          "en": "https://bpa.icgc.cat",
+          "ca": "https://bpa.icgc.cat",
+          "es": "https://bpa.icgc.cat",
+          "api": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};3",
+          "api:ca": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};1",
+          "api:es": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};2",
+          "mail": "mailto:allaus@icgs.cat",
+          "facebook": "https://www.facebook.com/ICGCat",
+          "twitter": "https://twitter.com/ICGCat",
+          "youtube": "https://www.youtube.com/user/ICGCat"
+        }
+      }
+    ],
+    "bbox": [
+      0.7147,
+      42.1158,
+      2.4077,
+      42.7863
+    ]
+  },
+  {
+    "id": "ES",
+    "aws": [
+      {
+        "name": "AEMET",
+        "url": {
+          "es": "https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes",
+          "api": "http://www.aemet.es/xml/montana/p18tarn1.xml",
+          "mail": "mailto:gsanza@aemet.es",
+          "twitter": "https://twitter.com/AEMET_Esp",
+          "youtube": "https://www.youtube.com/channel/UCd-ceYPisAtCmmoZa26I-5g/feed"
+        }
+      }
+    ],
+    "bbox": [
+      -5.1207,
+      40.721,
+      -3.7152,
+      43.3159
+    ]
+  },
+  {
+    "id": "FI",
+    "aws": [
+      {
+        "name": "FMI",
+        "url": {
+          "es": "https://en.ilmatieteenlaitos.fi/avalanche-forecast",
+          "fi": "https://www.ilmatieteenlaitos.fi/lumivyoryennuste",
+          "sv": "https://sv.ilmatieteenlaitos.fi/lavinprognos",
+          "api": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=en",
+          "facebook": "https://www.facebook.com/fmibeta",
+          "twitter": "https://twitter.com/meteorologit",
+          "youtube": "https://www.youtube.com/user/ilmatieteenlaitos",
+          "flickr": "https://www.flickr.com/photos/ilmatieteenlaitos/",
+          "linkedin": "https://www.linkedin.com/company/finnish-meteorological-institute"
+        }
+      }
+    ],
+    "bbox": [
+      20.5522,
+      66.1281,
+      29.4823,
+      69.153
+    ]
+  },
+  {
+    "id": "FR",
+    "aws": [
+      {
+        "name": "Meteo France",
+        "url": {
+          "fr": "https://meteofrance.com/meteo-montagne",
+          "api": "https://rwg.meteofrance.com/gdss/v1/metronome_bra/blob?sort-results-by=-blob_creation_time&blob_filename=BRA_{micro_region}.xml",
+          "facebook": "https://www.facebook.com/MeteoFrance/",
+          "twitter": "https://twitter.com/meteofrance",
+          "instagram": "https://www.instagram.com/meteofrance/",
+          "youtube": "https://www.youtube.com/channel/UCnBToLuuyq7Qn5j7e5BRhaw"
+        }
+      }
+    ],
+    "bbox": [
+      -1.3085,
+      41.7002,
+      9.2816,
+      46.4044
+    ]
+  },
+  {
+    "id": "GB",
+    "aws": [
+      {
+        "name": "SAIS",
+        "url": {
+          "en": "https://www.sais.gov.uk",
+          "api": "https://www.sais.gov.uk/api?action=getForecast",
+          "mail": "mailto:co-ordinator@sais.gov.uk",
+          "facebook": "https://www.facebook.com/ScottishAvalancheInformationService",
+          "twitter": "https://twitter.com/coordinatorsais",
+          "youtube": "https://www.youtube.com/channel/UC8OSabw8CKChlYpPXzeZ5wQ"
+        }
+      }
+    ],
+    "bbox": [
+      -6.2266,
+      56.3872,
+      -2.8003,
+      57.7074
+    ]
+  },
+  {
+    "id": "IS",
+    "aws": [
+      {
+        "name": "IMO",
+        "url": {
+          "en": "https://en.vedur.is/avalanches/forecast/",
+          "is": "https://www.vedur.is/",
+          "api": "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en",
+          "api:is": "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is",
+          "facebook": "https://www.facebook.com/Vedurstofan",
+          "twitter": "https://twitter.com/vedurstofan/"
+        }
+      }
+    ],
+    "bbox": [
+      -23.8339,
+      63.9381,
+      -13.5,
+      66.1996
+    ]
+  },
+  {
+    "id": "IT-21",
+    "aws": [
+      {
+        "name": "AINEVA Piemonte",
+        "url": {
+          "en": "https://bollettini-en.aineva.it",
+          "it": "https://bollettini.aineva.it",
+          "de": "https://bollettini-de.aineva.it",
+          "es": "https://bollettini-es.aineva.it",
+          "fr": "https://bollettini-fr.aineva.it",
+          "oc": "https://bollettini-oc.aineva.it",
+          "ca": "https://bollettini-ca.aineva.it",
+          "api": "https://bollettini.aineva.it/albina_files/latest/IT-21_{lang}_CAAMLv6.json",
+          "api:date": "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-21_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr"
+          ]
+        }
+      },
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      },
+      {
+        "name": "METEOMONT Esercito",
+        "url": {
+          "it": "https://www.meteomont.com/bollettini-valanghe/"
+        }
+      }
+    ],
+    "bbox": [
+      6.6266,
+      44.0596,
+      8.6978,
+      46.4641
+    ]
+  },
+  {
+    "id": "IT-23",
+    "aws": [
+      {
+        "name": "AINEVA Valle d'Aosta",
+        "url": {
+          "en": "https://bollettini-en.aineva.it",
+          "it": "https://bollettini.aineva.it",
+          "de": "https://bollettini-de.aineva.it",
+          "es": "https://bollettini-es.aineva.it",
+          "fr": "https://bollettini-fr.aineva.it",
+          "oc": "https://bollettini-oc.aineva.it",
+          "ca": "https://bollettini-ca.aineva.it",
+          "api": "https://bollettini.aineva.it/albina_files/latest/IT-23_{lang}_CAAMLv6.json",
+          "api:date": "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-23_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr"
+          ]
+        }
+      },
+      {
+        "name": "METEOMONT Esercito",
+        "url": {
+          "it": "https://www.meteomont.com/bollettini-valanghe/"
+        }
+      }
+    ],
+    "bbox": [
+      6.8012,
+      45.467,
+      7.9398,
+      45.9876
+    ]
+  },
+  {
+    "id": "IT-25-SO-LI",
+    "aws": [
+      {
+        "name": "ALPSOLUT",
+        "url": {
+          "en": "https://www.livigno.eu/en/avalanche-bulletin",
+          "it": "https://www.livigno.eu/bollettino-valanghe",
+          "api": "https://webview.livigno.eu/en/avalanche-bulletin",
+          "mail": "mailto:monti@alpsolut.eu",
+          "facebook": "https://www.facebook.com/alpsolut.eu"
+        }
+      },
+      {
+        "name": "AINEVA",
+        "url": {
+          "en": "https://bollettini-en.aineva.it",
+          "it": "https://bollettini.aineva.it",
+          "de": "https://bollettini-de.aineva.it",
+          "es": "https://bollettini-es.aineva.it",
+          "fr": "https://bollettini-fr.aineva.it",
+          "oc": "https://bollettini-oc.aineva.it",
+          "ca": "https://bollettini-ca.aineva.it",
+          "api": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_{lang}_CAAMLv6.json",
+          "api:date": "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-25-SO-LI_{lang}_CAAMLv6.json"
+        }
+      },
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      10.0401,
+      46.4197,
+      10.2176,
+      46.6272
+    ]
+  },
+  {
+    "id": "IT-25",
+    "aws": [
+      {
+        "name": "AINEVA Lombardia",
+        "url": {
+          "en": "https://bollettini-en.aineva.it",
+          "it": "https://bollettini.aineva.it",
+          "de": "https://bollettini-de.aineva.it",
+          "es": "https://bollettini-es.aineva.it",
+          "fr": "https://bollettini-fr.aineva.it",
+          "oc": "https://bollettini-oc.aineva.it",
+          "ca": "https://bollettini-ca.aineva.it",
+          "api": "https://bollettini.aineva.it/albina_files/latest/IT-25_{lang}_CAAMLv6.json",
+          "api:date": "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-25_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr"
+          ]
+        }
+      },
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      8.5933,
+      44.6799,
+      10.8274,
+      46.6347
+    ]
+  },
+  {
+    "id": "IT-32-BZ",
+    "aws": [
+      {
+        "name": "AINEVA Provinz Bozen / Provincia Bolzano",
+        "url": {
+          "en": "https://avalanche.report",
+          "de": "https://lawinen.report",
+          "it": "https://valanghe.report",
+          "oc": "https://oc.avalanche.report",
+          "ca": "https://ca.avalanche.report",
+          "es": "https://es.avalanche.report",
+          "fr": "https://fr.avalanche.report",
+          "sl": "https://sl.avalanche.report",
+          "api": "https://avalanche.report/bulletins/latest/IT-32-BZ_{lang}_CAAMLv6.json",
+          "api:date": "https://avalanche.report/bulletins/{date}/{date}_IT-32-BZ_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr",
+            "es",
+            "ca",
+            "oc",
+            "sl"
+          ],
+          "whatsapp:de": "https://whatsapp.com/channel/0029VbBQNt9GzzKZNXIFjG0S",
+          "whatsapp:it": "https://whatsapp.com/channel/0029VbBFSLlFCCoSZm1c2U0e",
+          "whatsapp:en": "https://whatsapp.com/channel/0029Vb67QJ87T8bOx9dwAz06",
+          "telegram:de": "https://t.me/lawinenwarndienst_suedtirol",
+          "telegram:it": "https://t.me/servizio_valanghe_alto_adige",
+          "telegram:en": "https://t.me/aws_south_tyrol",
+          "facebook": "https://www.facebook.com/Lawinenwarndienst-S%C3%BCdtirol-Servizio-Prevenzione-Valanghe-Alto-Adige-577952379288951/",
+          "instagram": "https://www.instagram.com/lawinen_valanghe_southtyrol/"
+        }
+      },
+      {
+        "name": "METEOMONT Esercito",
+        "url": {
+          "it": "https://www.meteomont.com/bollettini-valanghe/"
+        }
+      }
+    ],
+    "bbox": [
+      10.3847,
+      46.2187,
+      12.4799,
+      47.0924
+    ]
+  },
+  {
+    "id": "IT-32-TN",
+    "aws": [
+      {
+        "name": "AINEVA Trentino",
+        "url": {
+          "en": "https://avalanche.report",
+          "de": "https://lawinen.report",
+          "it": "https://valanghe.report",
+          "oc": "https://oc.avalanche.report",
+          "ca": "https://ca.avalanche.report",
+          "es": "https://es.avalanche.report",
+          "fr": "https://fr.avalanche.report",
+          "sl": "https://sl.avalanche.report",
+          "api": "https://avalanche.report/bulletins/latest/IT-32-TN_{lang}_CAAMLv6.json",
+          "api:date": "https://avalanche.report/bulletins/{date}/{date}_IT-32-TN_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr",
+            "es",
+            "ca",
+            "oc",
+            "sl"
+          ],
+          "telegram:de": "https://t.me/lawinenwarndienst_trentino",
+          "telegram:it": "https://t.me/servizio_valanghe_trento",
+          "telegram:en": "https://t.me/avalanche_warning_service_trento",
+          "facebook": "https://www.facebook.com/share/1Au6p4w1dT/?mibextid=wwXIfr"
+        }
+      },
+      {
+        "name": "METEOMONT Esercito",
+        "url": {
+          "it": "https://www.meteomont.com/bollettini-valanghe/"
+        }
+      }
+    ],
+    "bbox": [
+      10.4519,
+      45.6733,
+      11.9622,
+      46.5319
+    ]
+  },
+  {
+    "id": "IT-34",
+    "aws": [
+      {
+        "name": "AINEVA Veneto",
+        "url": {
+          "en": "https://bollettini-en.aineva.it",
+          "it": "https://bollettini.aineva.it",
+          "de": "https://bollettini-de.aineva.it",
+          "es": "https://bollettini-es.aineva.it",
+          "fr": "https://bollettini-fr.aineva.it",
+          "oc": "https://bollettini-oc.aineva.it",
+          "ca": "https://bollettini-ca.aineva.it",
+          "api": "https://bollettini.aineva.it/albina_files/latest/IT-34_{lang}_CAAMLv6.json",
+          "api:date": "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-34_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr"
+          ]
+        }
+      },
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      },
+      {
+        "name": "METEOMONT Esercito",
+        "url": {
+          "it": "https://www.meteomont.com/bollettini-valanghe/"
+        }
+      }
+    ],
+    "bbox": [
+      10.6441,
+      45.5269,
+      12.731,
+      46.6807
+    ]
+  },
+  {
+    "id": "IT-36",
+    "aws": [
+      {
+        "name": "AINEVA Friuli Venezia Giulia",
+        "url": {
+          "en": "https://bollettini-en.aineva.it",
+          "it": "https://bollettini.aineva.it",
+          "de": "https://bollettini-de.aineva.it",
+          "es": "https://bollettini-es.aineva.it",
+          "fr": "https://bollettini-fr.aineva.it",
+          "oc": "https://bollettini-oc.aineva.it",
+          "ca": "https://bollettini-ca.aineva.it",
+          "api": "https://bollettini.aineva.it/albina_files/latest/IT-36_{lang}_CAAMLv6.json",
+          "api:date": "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-36_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr"
+          ]
+        }
+      },
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      },
+      {
+        "name": "METEOMONT Esercito",
+        "url": {
+          "it": "https://www.meteomont.com/bollettini-valanghe/"
+        }
+      }
+    ],
+    "bbox": [
+      12.3218,
+      45.9785,
+      13.7169,
+      46.6472
+    ]
+  },
+  {
+    "id": "IT-42",
+    "aws": [
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      7.4962,
+      43.8307,
+      9.8754,
+      44.673
+    ]
+  },
+  {
+    "id": "IT-45",
+    "aws": [
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      9.1992,
+      43.7319,
+      12.4321,
+      45.0411
+    ]
+  },
+  {
+    "id": "IT-52",
+    "aws": [
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      9.6867,
+      42.7282,
+      12.3704,
+      44.4724
+    ]
+  },
+  {
+    "id": "IT-57",
+    "aws": [
+      {
+        "name": "AINEVA Marche",
+        "url": {
+          "en": "https://bollettini-en.aineva.it",
+          "it": "https://bollettini.aineva.it",
+          "de": "https://bollettini-de.aineva.it",
+          "es": "https://bollettini-es.aineva.it",
+          "fr": "https://bollettini-fr.aineva.it",
+          "oc": "https://bollettini-oc.aineva.it",
+          "ca": "https://bollettini-ca.aineva.it",
+          "api": "https://bollettini.aineva.it/albina_files/latest/IT-57_{lang}_CAAMLv6.json",
+          "api:date": "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-57_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "fr"
+          ]
+        }
+      },
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      12.1855,
+      42.6872,
+      13.5915,
+      43.8652
+    ]
+  },
+  {
+    "id": "IT-65",
+    "aws": [
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      12.7759,
+      41.2795,
+      14.6002,
+      42.8168
+    ]
+  },
+  {
+    "id": "IT-77",
+    "aws": [
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      13.9051,
+      37.9364,
+      17.0815,
+      41.4625
+    ]
+  },
+  {
+    "id": "IT-82",
+    "aws": [
+      {
+        "name": "METEOMONT Carabinieri",
+        "url": {
+          "en": "https://meteomont.carabinieri.it/home?lang=en",
+          "it": "https://meteomont.carabinieri.it/home?lang=it",
+          "api": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}",
+          "mail": "mailto:meteomont@carabinieri.it",
+          "facebook": "https://www.facebook.com/carabinieri.it",
+          "instagram": "https://www.instagram.com/armadeicarabinieri/?hl=en",
+          "youtube": "https://www.youtube.com/channel/UCUDqf6fFfavY5bVw14358PA"
+        }
+      }
+    ],
+    "bbox": [
+      13.8995,
+      37.5685,
+      15.5514,
+      38.2718
+    ]
+  },
+  {
+    "id": "LI",
+    "aws": [
+      {
+        "name": "SLF",
+        "url": {
+          "en": "https://whiterisk.ch/en/conditions",
+          "de": "https://whiterisk.ch/de/conditions",
+          "fr": "https://whiterisk.ch/fr/conditions",
+          "it": "https://whiterisk.ch/it/conditions",
+          "mail": "mailto:bulletin@slf.ch",
+          "facebook": "https://www.facebook.com/whiterisk/",
+          "twitter": "https://twitter.com/wsl_research",
+          "instagram": "https://www.instagram.com/whiteriskslf/?hl=de",
+          "youtube": "https://www.youtube.com/user/WSLForschung"
+        }
+      }
+    ],
+    "bbox": [
+      9.4722,
+      47.0493,
+      9.6354,
+      47.2707
+    ]
+  },
+  {
+    "id": "NO",
+    "aws": [
+      {
+        "name": "NVE",
+        "url": {
+          "en": "https://www.varsom.no/en/avalanches/avalanche-warnings/",
+          "no": "https://www.varsom.no/snoskred/varsling/",
+          "api": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+          "api:no": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+          "mail": "mailto:snoskredvarsling@nve.no",
+          "facebook": "https://www.facebook.com/Snoskredvarsling"
+        }
+      }
+    ],
+    "bbox": [
+      5.2753,
+      58.5133,
+      28.5293,
+      78.3564
+    ]
+  },
+  {
+    "id": "PL-12",
+    "aws": [
+      {
+        "name": "Tatrzańskie OPR",
+        "url": {
+          "en": "https://lawiny.topr.pl/en/home-english/",
+          "pl": "https://lawiny.topr.pl",
+          "api": "https://lawiny.topr.pl/wp-content/uploads/caaml/caaml_{lang}_{date}.json",
+          "api:date": "https://lawiny.topr.pl/wp-content/uploads/caaml/caaml_{lang}_{date}.json",
+          "api:lang": [
+            "pl",
+            "en"
+          ],
+          "mail": "mailto:topr@topr.pl",
+          "facebook": "https://www.facebook.com/1909.topr/"
+        }
+      }
+    ],
+    "bbox": [
+      19.759,
+      49.1791,
+      20.1265,
+      49.2955
+    ]
+  },
+  {
+    "id": "PL",
+    "aws": [
+      {
+        "name": "Górskie OPR",
+        "url": {
+          "en": "https://lawiny.gopr.pl/",
+          "pl": "https://lawiny.gopr.pl/",
+          "api": "https://lawiny.gopr.pl/api/bulletins",
+          "mail": "mailto:lawiny@gopr.pl"
+        }
+      }
+    ],
+    "bbox": [
+      15.4609,
+      49.0021,
+      22.89,
+      50.8175
+    ]
+  },
+  {
+    "id": "RO",
+    "aws": [
+      {
+        "name": "ANM",
+        "url": {
+          "ro": "https://www.meteoromania.ro/Upload-Produse/nivologie/nivologie.pdf",
+          "api": "https://www.meteoromania.ro/Upload-Produse/nivologie/avalanche_report.json",
+          "mail": "mailto:nivologie.sibiu@meteoromania.ro"
+        }
+      }
+    ],
+    "bbox": [
+      22.3236,
+      45.1141,
+      26.1021,
+      47.6445
+    ]
+  },
+  {
+    "id": "SE",
+    "aws": [
+      {
+        "name": "Naturvårdsverket",
+        "url": {
+          "en": "https://lavinprognoser.se/en/",
+          "se": "https://lavinprognoser.se/",
+          "api": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;",
+          "api:date": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;valid_date:{date}",
+          "mail": "mailto:lavinprongoser@naturvardsverket.se",
+          "facebook": "https://sv-se.facebook.com/Lavinprognoser/",
+          "instagram": "https://www.instagram.com/lavinprognoser/"
+        }
+      }
+    ],
+    "bbox": [
+      11.9749,
+      62.5266,
+      19.7817,
+      68.5819
+    ]
+  },
+  {
+    "id": "SI",
+    "aws": [
+      {
+        "name": "ARSO METEO",
+        "url": {
+          "sl": "https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/avalanche/bulletin/",
+          "en": "https://meteo.arso.gov.si/met/en/weather/bulletin/mountain/avalanche/bulletin/",
+          "api": "https://static.si.lawinen-warnung.eu/bulletins/latest/{region}_{lang}_CAAMLv6.json",
+          "api:date": "https://static.si.lawinen-warnung.eu/bulletins/{date}/{date}_{region}_{lang}_CAAMLv6.json",
+          "api:lang": [
+            "en",
+            "de",
+            "it",
+            "sl"
+          ],
+          "mail": "mailto:plaz.arso@gov.si",
+          "facebook": "https://www.facebook.com/ArsoVreme/",
+          "twitter": "https://twitter.com/meteoSI"
+        }
+      }
+    ],
+    "bbox": [
+      13.3755,
+      45.4216,
+      16.0774,
+      46.6598
+    ]
+  },
+  {
+    "id": "SK",
+    "aws": [
+      {
+        "name": "SLP+HZS",
+        "url": {
+          "en": "https://avalanches.sk/",
+          "sk": "https://laviny.sk/",
+          "api": "https://static.laviny.sk/bulletins/latest/{lang}_CAAMLv6_2022.json",
+          "api:date": "https://static.laviny.sk/bulletins/{date}/{date}_{lang}_CAAMLv6_2022.json",
+          "api:lang": [
+            "en",
+            "sk"
+          ],
+          "mail": "mailto:slp@hzs.sk",
+          "facebook": "https://www.facebook.com/laviny.sk/",
+          "instagram": "https://www.instagram.com/laviny.sk/",
+          "youtube": "https://www.youtube.com/user/lavinyHZS"
+        }
+      }
+    ],
+    "bbox": [
+      18.5863,
+      48.789,
+      20.3844,
+      49.298
+    ]
+  },
+  {
+    "id": "UA",
+    "aws": [
+      {
+        "name": "Ukrainian Hydrometeorological Center",
+        "url": {
+          "en": "https://www.meteo.gov.ua/en/Sniholavinni-poperedzhennya",
+          "ua": "https://www.meteo.gov.ua/ua/Sniholavinni-poperedzhennya",
+          "api": "https://www.meteo.gov.ua/en/_attns-snigolav.json",
+          "mail": "mailto:hydro@meteo.gov.ua",
+          "facebook": "https://www.facebook.com/lavyny.official/"
+        }
+      }
+    ],
+    "bbox": [
+      22.7356,
+      47.7237,
+      25.3891,
+      49.1411
+    ]
+  }
+]

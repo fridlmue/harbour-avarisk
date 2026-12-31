@@ -33,7 +33,6 @@ Requires:
   - sailfishsilica-qt5 >= 0.10.9 
   - pyotherside-qml-plugin-python3-qt5
   - qml(org.freedesktop.contextkit)
-  - python3dist(six)
 #  - qtmozembed-qt5
 
 # All installed files

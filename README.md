@@ -11,6 +11,11 @@ Screenshots are available [here][screenshots].
 ## pyAvaCore - download and parse [EAWS](https://www.avalanches.org/) avalanche bulletins
 The Python core of avaRisk - pyAvaCore - moved to an external repository at https://gitlab.com/albina-euregio/pyAvaCore. PyAvaCore is used to download and parse the avalanche bulletins from the different warning services in a common object. From Version 0.8 the Python-Code will be used from this project. Core component development and adding new Regions will be tracked there.
 
+The bulletin view is based on the CAAMLv6 bulletins provided by pyAvaCore. The bundled versions are listed in [dep_info.txt](qml/pages/dep_info.txt). pyAvaCore requires Python 3.9 or newer.
+
+## eaws-regions - micro regions and their names
+The lists of micro regions and their names are taken from https://gitlab.com/eaws/eaws-regions. The files are bundled unmodified and can be updated with `scripts/update-eaws-regions.sh`. Corrections and translations of region names should be contributed there.
+
 ## Download and Install
 - avaRisk can be found and installed from openrepos. (https://openrepos.net/content/fridl/avarisk-avalanche-bulletins)
 - avaRisk can be found and installed from the Jolla Store/Sailfish Harbour. (https://harbour.jolla.com/)
@@ -36,6 +41,7 @@ Germany:
 Italy:
 - South Tyrol (EN/DE)
 - Trention (EN/DE)
+- Veneto (EN/DE/FR)
 
 Liechtenstein (EN/DE)
 
