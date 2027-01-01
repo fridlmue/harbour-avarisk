@@ -6,7 +6,7 @@ Exec=harbour-avarisk
 Name=avaRisk
 
 [X-Sailjail]
-Permissions=Internet;Location
+Permissions=Internet;Location;WebView
 OrganizationName=io.github.fridlmue
 ApplicationName=avarisk
 

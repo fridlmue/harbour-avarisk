@@ -246,8 +246,102 @@
         <translation>Bringe dein Wissen über Lawinen auf den aktuellen Stand und besuche die Ausbildungsinhalte auf www.lawinen.report der Lawinenwarndienste Tirol, Südtirol und Trentino.</translation>
     </message>
     <message>
-        <source>avalanche.report</source>
-        <translation>lawinen.report</translation>
+        <source>What is an avalanche danger scale?</source>
+        <translation>Was ist eine Gefahrenstufe?</translation>
+    </message>
+    <message>
+        <source>How do they occur in the terrain?</source>
+        <translation>Wie treten sie im Gelände auf?</translation>
+    </message>
+    <message>
+        <source>10 typical, repetitive and usually obvious danger situations</source>
+        <translation>10 typische, sich wiederholende und meist offensichtliche Gefahrensituationen</translation>
+    </message>
+    <message>
+        <source>Determining avalanche danger in an objective way</source>
+        <translation>Lawinengefahr objektiv beurteilen</translation>
+    </message>
+    <message>
+        <source>Snowpack Stability</source>
+        <translation>Schneedeckenstabilität</translation>
+    </message>
+    <message>
+        <source>The four classes of snowpack stability</source>
+        <translation>Die vier Schneedeckenstabilitätsklassen</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Häufigkeit</translation>
+    </message>
+    <message>
+        <source>The four classes of frequency</source>
+        <translation>Die vier Klassen für die Häufigkeit</translation>
+    </message>
+    <message>
+        <source>The five classes of avalanche sizes</source>
+        <translation>Die fünf Klassen der Lawinengröße</translation>
+    </message>
+    <message>
+        <source>Workflow</source>
+        <translation>Workflow</translation>
+    </message>
+    <message>
+        <source>Unifying the ways of working</source>
+        <translation>Die Arbeitsweisen vereinheitlichen</translation>
+    </message>
+    <message>
+        <source>Handbook</source>
+        <translation>Handbuch</translation>
+    </message>
+    <message>
+        <source>Possibilities and limits of the avalanche report</source>
+        <translation>Möglichkeiten und Grenzen des Lawinen.report</translation>
+    </message>
+    <message>
+        <source>Spatial and Temporal Scale</source>
+        <translation>Räumliche und zeitliche Skala</translation>
+    </message>
+    <message>
+        <source>What&apos;s the scale?</source>
+        <translation>Was ist der Maßstab?</translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation>Glossar</translation>
+    </message>
+    <message>
+        <source>The world&apos;s largest glossary on snow and avalanches</source>
+        <translation>Das weltweit umfangreichste Glossar für Schnee und Lawinen</translation>
+    </message>
+</context>
+<context>
+    <name>EducationLinkPage</name>
+    <message>
+        <source>This device has no WebView to show the page in the app. You can read it on another device:</source>
+        <translation>Auf diesem Gerät fehlt der WebView, um die Seite in der App anzuzeigen. Du kannst sie auf einem anderen Gerät lesen:</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Link kopieren</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Im Browser öffnen</translation>
+    </message>
+</context>
+<context>
+    <name>EducationPage</name>
+    <message>
+        <source>Open in browser</source>
+        <translation>Im Browser öffnen</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Neu laden</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Vorherige Seite</translation>
     </message>
 </context>
 <context>

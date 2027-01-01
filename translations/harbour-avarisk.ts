@@ -246,7 +246,101 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>avalanche.report</source>
+        <source>What is an avalanche danger scale?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How do they occur in the terrain?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>10 typical, repetitive and usually obvious danger situations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Determining avalanche danger in an objective way</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snowpack Stability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The four classes of snowpack stability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The four classes of frequency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The five classes of avalanche sizes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Workflow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unifying the ways of working</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Handbook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Possibilities and limits of the avalanche report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spatial and Temporal Scale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What&apos;s the scale?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The world&apos;s largest glossary on snow and avalanches</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EducationLinkPage</name>
+    <message>
+        <source>This device has no WebView to show the page in the app. You can read it on another device:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EducationPage</name>
+    <message>
+        <source>Open in browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous page</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

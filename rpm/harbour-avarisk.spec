@@ -6,6 +6,11 @@
 Name:       harbour-avarisk
 
 # >> macros
+# Optional: not installed by default since SFOS 5.3 and not available on all devices.
+# popups and pickers are needed, but not required by the main package.
+Recommends: sailfish-components-webview-qt5
+Recommends: sailfish-components-webview-qt5-popups
+Recommends: sailfish-components-webview-qt5-pickers
 # << macros
 
 Summary:    SailfishOS Client for EAWS Avalanche Bulletins

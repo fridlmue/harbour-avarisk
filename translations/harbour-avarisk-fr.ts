@@ -76,7 +76,7 @@
     </message>
     <message>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recharger</translation>
     </message>
     <message>
         <source>Know-How</source>
@@ -246,8 +246,102 @@
         <translation>Améliorez vos connaissances sur les avalanches, en visitant les pages Education de www.avalanche.report, par Service Alerte Avanche du Tirol, Südtirol et du Trentino</translation>
     </message>
     <message>
-        <source>avalanche.report</source>
-        <translation>fr.avalanche.report</translation>
+        <source>What is an avalanche danger scale?</source>
+        <translation>Qu&apos;est-ce qu&apos;une échelle de risque d&apos;avalanche ?</translation>
+    </message>
+    <message>
+        <source>How do they occur in the terrain?</source>
+        <translation>Comment se produisent-elles sur le terrain ?</translation>
+    </message>
+    <message>
+        <source>10 typical, repetitive and usually obvious danger situations</source>
+        <translation>10 situations de danger typiques, répétitives et généralement évidentes</translation>
+    </message>
+    <message>
+        <source>Determining avalanche danger in an objective way</source>
+        <translation>Déterminer le danger d&apos;avalanche de manière objective</translation>
+    </message>
+    <message>
+        <source>Snowpack Stability</source>
+        <translation>Stabilité du manteau neigeux</translation>
+    </message>
+    <message>
+        <source>The four classes of snowpack stability</source>
+        <translation>Les quatre catégories de stabilité du manteau neigeux</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Fréquence</translation>
+    </message>
+    <message>
+        <source>The four classes of frequency</source>
+        <translation>Les quatre catégories de fréquence</translation>
+    </message>
+    <message>
+        <source>The five classes of avalanche sizes</source>
+        <translation>Les cinq classes de tailles d&apos;avalanche</translation>
+    </message>
+    <message>
+        <source>Workflow</source>
+        <translation>Workflow</translation>
+    </message>
+    <message>
+        <source>Unifying the ways of working</source>
+        <translation>Harmoniser les méthodes de travail</translation>
+    </message>
+    <message>
+        <source>Handbook</source>
+        <translation>Manuel</translation>
+    </message>
+    <message>
+        <source>Possibilities and limits of the avalanche report</source>
+        <translation>Possibilités et limites du bulletin d&apos;avalanches</translation>
+    </message>
+    <message>
+        <source>Spatial and Temporal Scale</source>
+        <translation>Échelle spatiale et temporelle</translation>
+    </message>
+    <message>
+        <source>What&apos;s the scale?</source>
+        <translation>Quelle est l&apos;échelle ?</translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation>Glossaire</translation>
+    </message>
+    <message>
+        <source>The world&apos;s largest glossary on snow and avalanches</source>
+        <translation>Le plus grand glossaire au monde sur la neige et les avalanches</translation>
+    </message>
+</context>
+<context>
+    <name>EducationLinkPage</name>
+    <message>
+        <source>This device has no WebView to show the page in the app. You can read it on another device:</source>
+        <translation>Cet appareil ne dispose pas de WebView pour afficher la page dans l&apos;application. Vous pouvez la lire sur un autre appareil :</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Copier le lien</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Ouvrir dans le navigateur</translation>
+    </message>
+</context>
+<context>
+    <name>EducationPage</name>
+    <message>
+        <source>Open in browser</source>
+        <translation>Ouvrir dans le navigateur</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Recharger</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Page précédente</translation>
     </message>
 </context>
 <context>

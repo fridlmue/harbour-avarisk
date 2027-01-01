@@ -21,6 +21,8 @@ DISTFILES += qml/harbour-avarisk.qml \
     qml/pages/AspectIcon.qml \
     qml/pages/BulletinView.qml \
     qml/pages/Education.qml \
+    qml/pages/EducationLinkPage.qml \
+    qml/pages/EducationPage.qml \
     qml/pages/ElevationIcon.qml \
     qml/pages/FavoriteItem.qml \
     qml/pages/Favorites.qml \
