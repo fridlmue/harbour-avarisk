@@ -21,8 +21,13 @@ Column {
     property string title
     property var texts
 
-    readonly property string highlights: (texts && texts.highlights) ? texts.highlights : ""
-    readonly property string comment: (texts && texts.comment) ? texts.comment : ""
+    readonly property string highlights: (texts && texts.highlights) ? prepare(texts.highlights) : ""
+    readonly property string comment: (texts && texts.comment) ? prepare(texts.comment) : ""
+
+    // Text.StyledText does not support <div>
+    function prepare(text) {
+        return text.replace(/<div[^>]*>/gi, "").replace(/<\/div>/gi, "<br/>")
+    }
 
     width: parent.width
     spacing: Theme.paddingSmall

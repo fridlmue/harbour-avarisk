@@ -152,7 +152,7 @@
     </message>
     <message>
         <source>no rating</source>
-        <translation>pas d'évaluation</translation>
+        <translation>pas d&apos;évaluation</translation>
     </message>
     <message>
         <source>First part of the day</source>
@@ -164,7 +164,7 @@
     </message>
     <message>
         <source>This report is no longer valid!</source>
-        <translation>Ce bulletin n'est plus valable !</translation>
+        <translation>Ce bulletin n&apos;est plus valable !</translation>
     </message>
     <message>
         <source>Weather Review</source>
@@ -200,7 +200,7 @@
     </message>
     <message>
         <source>No distinct avalanche problem</source>
-        <translation>Pas de problème d'avalanche distinct</translation>
+        <translation>Pas de problème d&apos;avalanche distinct</translation>
     </message>
 </context>
 <context>
@@ -236,6 +236,10 @@
     <message>
         <source>Update your Avalanche Knowledge by visiting the Education pages on www.avalanche.report by the Avalanche Warning Services of Tirol, Südtirol and Trentino.</source>
         <translation>Améliorez vos connaissances sur les avalanches, en visitant les pages Education de www.avalanche.report, par Service Alerte Avanche du Tirol, Südtirol et du Trentino</translation>
+    </message>
+    <message>
+        <source>avalanche.report</source>
+        <translation>fr.avalanche.report</translation>
     </message>
 </context>
 <context>
@@ -361,10 +365,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Lichtenstein</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>France</source>
         <translation type="unfinished"></translation>
     </message>
@@ -412,19 +412,96 @@
         <source>Veneto</source>
         <translation>Vénétie</translation>
     </message>
+    <message>
+        <source>Andorra</source>
+        <translation>Andorre</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>République tchèque</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>Islande</translation>
+    </message>
+    <message>
+        <source>Aosta Valley</source>
+        <translation>Vallée d&apos;Aoste</translation>
+    </message>
+    <message>
+        <source>Friuli Venezia Giulia</source>
+        <translation>Frioul-Vénétie Julienne</translation>
+    </message>
+    <message>
+        <source>Livigno</source>
+        <translation>Livigno</translation>
+    </message>
+    <message>
+        <source>Lombardy</source>
+        <translation>Lombardie</translation>
+    </message>
+    <message>
+        <source>Marche</source>
+        <translation>Marches</translation>
+    </message>
+    <message>
+        <source>Piedmont</source>
+        <translation>Piémont</translation>
+    </message>
+    <message>
+        <source>Meteomont Carabinieri</source>
+        <translation>Meteomont Carabinieri</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>Pologne</translation>
+    </message>
+    <message>
+        <source>Polish Tatras</source>
+        <translation>Tatras polonaises</translation>
+    </message>
+    <message>
+        <source>Other regions</source>
+        <translation>Autres régions</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>Roumanie</translation>
+    </message>
+    <message>
+        <source>Slovakia</source>
+        <translation>Slovaquie</translation>
+    </message>
+    <message>
+        <source>Aragon</source>
+        <translation>Aragon</translation>
+    </message>
+    <message>
+        <source>Catalonia</source>
+        <translation>Catalogne</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>Suède</translation>
+    </message>
+    <message>
+        <source>Ukraine</source>
+        <translation>Ukraine</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>Royaume-Uni</translation>
+    </message>
+    <message>
+        <source>Scotland</source>
+        <translation>Écosse</translation>
+    </message>
 </context>
 <context>
     <name>RegionSelectPage</name>
     <message>
         <source>Select Region</source>
         <translation>Sélectionnez une région</translation>
-    </message>
-</context>
-<context>
-    <name>WebViewPage</name>
-    <message>
-        <source>avalanche.report</source>
-        <translation>fr.avalanche.report</translation>
     </message>
 </context>
 </TS>

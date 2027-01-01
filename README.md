@@ -24,6 +24,8 @@ The lists of micro regions and their names are taken from https://gitlab.com/eaw
 ## Supported Regions
 At the moment the following regions are supported:
 
+Andorra (danger ratings only)
+
 Austria:
 - Tyrol (EN/DE/FR)
 - Carinthia (DE)
@@ -33,30 +35,56 @@ Austria:
 - Styria (EN/DE)
 - Vorarlberg (EN/DE)
 
+Czech Republic (CZ)
+
 France (FR)
 
 Germany:
 - Bavaria (EN/DE)
 
+Iceland (EN)
+
 Italy:
+- Aosta Valley (EN/DE/FR)
+- Friuli Venezia Giulia (EN/DE/FR)
+- Livigno (danger ratings and avalanche problems only)
+- Lombardy (EN/DE/FR)
+- Marche (EN/DE/FR)
+- Piedmont (EN/DE/FR)
 - South Tyrol (EN/DE)
-- Trention (EN/DE)
+- Trentino (EN/DE)
 - Veneto (EN/DE/FR)
+- Meteomont Carabinieri (danger ratings and avalanche problems only)
 
 Liechtenstein (EN/DE)
 
 Norway (EN (partly))
 
+Poland (PL, Tatras also EN)
+
+Romania
+
+Slovakia (SK/EN)
+
 Spain:
+- Aragon (EN/DE/FR)
+- Catalonia (CA/ES)
 - Val d'Aran (EN/DE/FR)
+- Other regions (ES)
+
+Sweden (SE)
 
 Switzerland (EN/DE/FR)
 
 Slovenia (Si)
 
+Ukraine
+
+United Kingdom: Scotland (EN)
+
 ### Regions, that can't be implemented at the moment
 
-- Finnland: answered on 2020-12-22 not to have an open api. Publication is here: https://en.ilmatieteenlaitos.fi/avalanche-forecast. Open Datasets of this provider can be found here: https://en.ilmatieteenlaitos.fi/open-data-sets-available.
+- Finland: danger levels are only published as a map image (https://en.ilmatieteenlaitos.fi/avalanche-forecast). pyAvaCore needs OCR to get the date of the map, which is not available on SailfishOS.
 
 ### Additional Regions:
 For other Regions (in Europe) I need local help to figure out if the local Avalanche Warning Service releases an XML in the CAAML-Format (http://caaml.org/Schemas/V5.0/Profiles/BulletinEAWS/). Then I need the Link to the XML (if available also for different Languages) and the names of all the "micro regions" that are served in that bulletin/XML. This is normally an ID and a Name (e.g. from TYROL: "AT-07-08" - "Zentrale Lechtaler Alpen", can be found here: https://lawinen.report/education/handbook).

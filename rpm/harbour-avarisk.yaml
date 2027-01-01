@@ -22,7 +22,6 @@ PkgConfigBR:
   - Qt5Core
   - Qt5Qml
   - Qt5Quick
-  - qt5embedwidget
 
 # Build dependencies without a pkgconfig setup can be listed here
 PkgBR:
@@ -33,7 +32,6 @@ Requires:
   - sailfishsilica-qt5 >= 0.10.9 
   - pyotherside-qml-plugin-python3-qt5
   - qml(org.freedesktop.contextkit)
-#  - qtmozembed-qt5
 
 # All installed files
 Files:

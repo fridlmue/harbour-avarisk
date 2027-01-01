@@ -237,6 +237,10 @@
         <source>Update your Avalanche Knowledge by visiting the Education pages on www.avalanche.report by the Avalanche Warning Services of Tirol, Südtirol and Trentino.</source>
         <translation>Bringe dein Wissen über Lawinen auf den aktuellen Stand und besuche die Ausbildungsinhalte auf www.lawinen.report der Lawinenwarndienste Tirol, Südtirol und Trentino.</translation>
     </message>
+    <message>
+        <source>avalanche.report</source>
+        <translation>lawinen.report</translation>
+    </message>
 </context>
 <context>
     <name>FirstPage</name>
@@ -361,10 +365,6 @@
         <translation>Mittelland</translation>
     </message>
     <message>
-        <source>Lichtenstein</source>
-        <translation>Lichtenstein</translation>
-    </message>
-    <message>
         <source>France</source>
         <translation>Frankreich</translation>
     </message>
@@ -412,19 +412,96 @@
         <source>Veneto</source>
         <translation>Venetien</translation>
     </message>
+    <message>
+        <source>Andorra</source>
+        <translation>Andorra</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>Tschechien</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>Island</translation>
+    </message>
+    <message>
+        <source>Aosta Valley</source>
+        <translation>Aostatal</translation>
+    </message>
+    <message>
+        <source>Friuli Venezia Giulia</source>
+        <translation>Friaul-Julisch Venetien</translation>
+    </message>
+    <message>
+        <source>Livigno</source>
+        <translation>Livigno</translation>
+    </message>
+    <message>
+        <source>Lombardy</source>
+        <translation>Lombardei</translation>
+    </message>
+    <message>
+        <source>Marche</source>
+        <translation>Marken</translation>
+    </message>
+    <message>
+        <source>Piedmont</source>
+        <translation>Piemont</translation>
+    </message>
+    <message>
+        <source>Meteomont Carabinieri</source>
+        <translation>Meteomont Carabinieri</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>Polen</translation>
+    </message>
+    <message>
+        <source>Polish Tatras</source>
+        <translation>Polnische Tatra</translation>
+    </message>
+    <message>
+        <source>Other regions</source>
+        <translation>Weitere Regionen</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>Rumänien</translation>
+    </message>
+    <message>
+        <source>Slovakia</source>
+        <translation>Slowakei</translation>
+    </message>
+    <message>
+        <source>Aragon</source>
+        <translation>Aragonien</translation>
+    </message>
+    <message>
+        <source>Catalonia</source>
+        <translation>Katalonien</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>Schweden</translation>
+    </message>
+    <message>
+        <source>Ukraine</source>
+        <translation>Ukraine</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>Vereinigtes Königreich</translation>
+    </message>
+    <message>
+        <source>Scotland</source>
+        <translation>Schottland</translation>
+    </message>
 </context>
 <context>
     <name>RegionSelectPage</name>
     <message>
         <source>Select Region</source>
         <translation>Wähle eine Region</translation>
-    </message>
-</context>
-<context>
-    <name>WebViewPage</name>
-    <message>
-        <source>avalanche.report</source>
-        <translation>lawinen.report</translation>
     </message>
 </context>
 </TS>

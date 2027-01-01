@@ -133,8 +133,9 @@ Page {
             if (!elevation.lowerBound) {
                 danger.low = Math.max(danger.low, level)
             }
-            // the lower bound of the upper rating is preferred
-            if (elevation.lowerBound || (elevation.upperBound && !danger.elevation)) {
+            // the limit is preferably given by the rating for the high elevations
+            var isLimit = elevation.lowerBound && !elevation.upperBound
+            if (isLimit || (elevation.upperBound && !danger.elevation)) {
                 danger.elevation = elevation
             }
             (rating.aspects || []).forEach(function(aspect) {
@@ -551,7 +552,8 @@ Page {
         }
 
         function requestBulletin() {
-            var online = connection == "connected"
+            // the state may be unknown yet; failed downloads fall back to the cache anyway
+            var online = connection == "connected" || connection == ""
             busy = true
             statusText = qsTr("Downloading...")
 

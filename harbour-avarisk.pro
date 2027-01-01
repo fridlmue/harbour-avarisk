@@ -14,9 +14,6 @@ TARGET = harbour-avarisk
 
 CONFIG += sailfishapp
 
-# For mozembed WebView
-PKGCONFIG += qt5embedwidget
-
 SOURCES += src/harbour-avarisk.cpp
 
 DISTFILES += qml/harbour-avarisk.qml \
@@ -24,7 +21,6 @@ DISTFILES += qml/harbour-avarisk.qml \
     qml/pages/BulletinView.qml \
     qml/pages/Education.qml \
     qml/pages/FirstPage.qml \
-    qml/pages/WebViewPage.qml \
     qml/pages/TextSection.qml \
     qml/pages/pyCore.py \
     qml/pages/regions.py \

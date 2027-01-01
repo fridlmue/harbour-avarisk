@@ -25,45 +25,104 @@ import logging
 import socket
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError
+from zoneinfo import ZoneInfo
 
 from avacore.avabulletin import DangerRating
 from avacore.pyAvaCore import BulletinProvider
 
 socket.setdefaulttimeout(30)
 
-# Bulletin files offered by pyAvaCore, which cover the regions of the app
+# Bulletin files offered by pyAvaCore. FI is missing on purpose: pyAvaCore reads the danger
+# levels from a map image, and needs OCR (tesseract) to get the date of the map.
 PROVIDER_REGIONS = (
+    "AD",
     "AT-02", "AT-03", "AT-04", "AT-05", "AT-06", "AT-07", "AT-08",
-    "CH", "DE-BY", "ES-CT-L", "FR",
-    "IT-21", "IT-23", "IT-25", "IT-32-BZ", "IT-32-TN", "IT-34", "IT-36", "IT-57",
-    "NO", "SI",
+    "CH", "CZ", "DE-BY",
+    "ES", "ES-AR", "ES-CT", "ES-CT-L",
+    "FR", "GB", "IS",
+    "IT-21", "IT-23", "IT-25", "IT-25-SO-LI", "IT-32-BZ", "IT-32-TN", "IT-34", "IT-36", "IT-57",
+    "IT-MeteoMont",
+    "NO", "PL", "PL-12", "RO", "SE", "SI", "SK", "UA",
 )
+
+# Regions served by another provider than their ID suggests
+PROVIDER_EXCEPTIONS = {"ES-CT-L-04": "ES-CT"}
+
+# Providers with a limited choice of languages, which is not announced by pyAvaCore
+PROVIDER_LANGUAGES = {"PL": ["pl", "en"]}
+
+# Providers with timestamps in local time without time zone
+PROVIDER_TIMEZONES = {
+    "GB": "Europe/London",
+    "IT-25-SO-LI": "Europe/Rome",
+    "NO": "Europe/Oslo",
+    "SE": "Europe/Stockholm",
+}
 
 # Providers with a separate download per micro region
 SINGLE_REGION_PROVIDERS = ("FR", "NO")
 
 
-def get_provider(region_id, lang):
-    """Returns the pyAvaCore provider for a micro region in the best matching language"""
-    provider_id = next(
-        (p for p in PROVIDER_REGIONS if region_id == p or region_id.startswith(p + "-")),
-        None,
-    )
-    if provider_id is None:
+def get_provider_id(region_id):
+    """Returns the ID of the pyAvaCore provider for a micro region"""
+    if region_id in PROVIDER_EXCEPTIONS:
+        return PROVIDER_EXCEPTIONS[region_id]
+    matches = [p for p in PROVIDER_REGIONS if region_id == p or region_id.startswith(p + "-")]
+    if not matches:
         raise ValueError("Unsupported region " + region_id)
+    return max(matches, key=len)
 
-    provider = BulletinProvider.get(provider_id, lang=lang)
-    if provider.languages and lang not in provider.languages:
-        lang = "en" if "en" in provider.languages else provider.languages[0]
-        provider = BulletinProvider.get(provider_id, lang=lang)
+
+def get_providers(region_id, lang):
+    """
+    Returns the pyAvaCore providers for a micro region, one per language in order of preference.
+
+    Some of the announced languages may not be available, so there can be several candidates.
+    """
+    provider_id = get_provider_id(region_id)
+    offered = (
+        PROVIDER_LANGUAGES.get(provider_id)
+        or BulletinProvider.get(provider_id, lang=lang).languages
+    )
+    languages = [x for x in dict.fromkeys([lang, "en"] + offered) if x in offered] or [lang]
+    providers = [BulletinProvider.get(provider_id, lang=x) for x in languages]
 
     if provider_id in SINGLE_REGION_PROVIDERS:
-        provider.region = region_id
-    return provider
+        for provider in providers:
+            provider.region = region_id
+    return providers
+
+
+def download_bulletins(providers):
+    """Downloads the bulletins in the first available language"""
+    for provider in providers:
+        try:
+            return provider.download_bulletins()
+        except HTTPError as e:
+            if e.code != 404 or provider is providers[-1]:
+                raise
+            logging.warning("No bulletins for %s in %s", provider.region, provider.lang)
+
+
+def normalize_times(bulletins, timezone_name):
+    """Adds missing time zones and removes fractions of seconds, which QML can't parse"""
+
+    def fix(value):
+        if value is None:
+            return None
+        if value.tzinfo is None and timezone_name:
+            value = value.replace(tzinfo=ZoneInfo(timezone_name))
+        return value.replace(microsecond=0)
+
+    for bulletin in bulletins.bulletins:
+        bulletin.publicationTime = fix(bulletin.publicationTime)
+        bulletin.validTime.startTime = fix(bulletin.validTime.startTime)
+        bulletin.validTime.endTime = fix(bulletin.validTime.endTime)
 
 
 def parse_time(value):
-    """Parses the timestamps written by pyAvaCore; timestamps without zone are local time"""
+    """Parses the timestamps written by pyAvaCore"""
     return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
@@ -81,13 +140,33 @@ def max_danger(bulletin):
     )
 
 
+def select_bulletin(bulletins):
+    """
+    Selects one out of several bulletins for the same region: The current one with the highest
+    danger level, otherwise the next upcoming one, otherwise the latest expired one.
+    """
+    now = datetime.now(timezone.utc)
+
+    def start(bulletin):
+        value = bulletin.get("validTime", {}).get("startTime")
+        return parse_time(value) if value else now
+
+    not_expired = [b for b in bulletins if not is_expired(b)]
+    current = [b for b in not_expired if start(b) <= now]
+    if current:
+        return max(current, key=max_danger)
+    if not_expired:
+        first = min(start(b) for b in not_expired)
+        return max((b for b in not_expired if start(b) == first), key=max_danger)
+    return max(bulletins, key=start)
+
+
 def find_bulletin(bulletins, region_id):
     """
     Returns the bulletin for the micro region.
 
     EAWS micro regions get split from time to time. If there is no exact match, sub regions
-    and then the parent region are used. Currently valid bulletins are preferred, and out of
-    several sub regions the one with the highest danger level is chosen.
+    and then the parent region are used.
     """
 
     def is_match(other_id, level):
@@ -101,11 +180,10 @@ def find_bulletin(bulletins, region_id):
         matches = [
             b
             for b in bulletins
-            if any(is_match(r.get("regionID") or "", level) for r in b.get("regions", []))
+            if any(is_match(r["regionID"], level) for r in b.get("regions", []) if r.get("regionID"))
         ]
         if matches:
-            matches = [b for b in matches if not is_expired(b)] or matches
-            return matches[0] if level == 0 else max(matches, key=max_danger)
+            return select_bulletin(matches)
     return None
 
 
@@ -115,16 +193,18 @@ def get_bulletin(region_id, locale, path, online=True):
 
     Keys: bulletin (None if unavailable), cached, expired
     """
-    provider = get_provider(region_id, locale[:2].lower())
+    lang = locale[:2].lower()
+    providers = get_providers(region_id, lang)
     cache_dir = Path(path) / "reports"
-    cache_file = cache_dir / (provider.region + "_" + provider.lang + ".json")
+    cache_file = cache_dir / (providers[0].region + "_" + lang + ".json")
 
     collection = None
     cached = False
     if online:
         try:
-            bulletins = provider.download_bulletins()
+            bulletins = download_bulletins(providers)
             bulletins.customData = None  # raw data, not needed
+            normalize_times(bulletins, PROVIDER_TIMEZONES.get(get_provider_id(region_id)))
             text = bulletins.to_json()
             collection = json.loads(text)
         except Exception:  # any provider/network problem: use the cache

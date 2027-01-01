@@ -26,6 +26,95 @@ Page {
 
     property string connection
 
+    // providerID: file in eaws-regions/micro-regions_properties, prefixes: limits the region IDs
+    readonly property var countries: [
+        {"name": qsTr("Andorra"), "regions": [
+            {"name": qsTr("Andorra"), "providerID": "AD"}
+        ]},
+        {"name": qsTr("Austria"), "regions": [
+            {"name": qsTr("Carinthia"), "providerID": "AT-02"},
+            {"name": qsTr("Niederösterreich"), "providerID": "AT-03"},
+            {"name": qsTr("Oberösterreich"), "providerID": "AT-04"},
+            {"name": qsTr("Salzburg"), "providerID": "AT-05"},
+            {"name": qsTr("Styria"), "providerID": "AT-06"},
+            {"name": qsTr("Tyrol"), "providerID": "AT-07"},
+            {"name": qsTr("Vorarlberg"), "providerID": "AT-08"}
+        ]},
+        {"name": qsTr("Czech Republic"), "regions": [
+            {"name": qsTr("Czech Republic"), "providerID": "CZ"}
+        ]},
+        {"name": qsTr("France"), "regions": [
+            {"name": qsTr("Alpes du Nord"), "providerID": "FR", "prefixes": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "FR-06", "FR-07", "FR-08", "FR-09", "FR-10", "FR-11", "FR-12", "FR-14", "FR-15"]},
+            {"name": qsTr("Alpes du Sud"), "providerID": "FR", "prefixes": ["FR-13", "FR-16", "FR-17", "FR-18", "FR-19", "FR-20", "FR-21", "FR-22", "FR-23"]},
+            {"name": qsTr("Pyrenees"), "providerID": "FR", "prefixes": ["FR-6", "FR-7"]},
+            {"name": qsTr("Corse"), "providerID": "FR", "prefixes": ["FR-4"]}
+        ]},
+        {"name": qsTr("Germany"), "regions": [
+            {"name": qsTr("Bavaria"), "providerID": "DE-BY"}
+        ]},
+        {"name": qsTr("Iceland"), "regions": [
+            {"name": qsTr("Iceland"), "providerID": "IS"}
+        ]},
+        {"name": qsTr("Italy"), "regions": [
+            {"name": qsTr("Aosta Valley"), "providerID": "IT-23"},
+            {"name": qsTr("Friuli Venezia Giulia"), "providerID": "IT-36"},
+            {"name": qsTr("Livigno"), "providerID": "IT-25-SO-LI"},
+            {"name": qsTr("Lombardy"), "providerID": "IT-25"},
+            {"name": qsTr("Marche"), "providerID": "IT-57"},
+            {"name": qsTr("Piedmont"), "providerID": "IT-21"},
+            {"name": qsTr("South Tyrol"), "providerID": "IT-32-BZ"},
+            {"name": qsTr("Trentino"), "providerID": "IT-32-TN"},
+            {"name": qsTr("Veneto"), "providerID": "IT-34"},
+            {"name": qsTr("Meteomont Carabinieri"), "providerID": "IT-MeteoMont"}
+        ]},
+        {"name": qsTr("Liechtenstein"), "regions": [
+            {"name": qsTr("Liechtenstein"), "providerID": "CH", "prefixes": ["CH-33"]}
+        ]},
+        {"name": qsTr("Norway"), "regions": [
+            {"name": qsTr("Norway"), "providerID": "NO"}
+        ]},
+        {"name": qsTr("Poland"), "regions": [
+            {"name": qsTr("Polish Tatras"), "providerID": "PL-12"},
+            {"name": qsTr("Other regions"), "providerID": "PL"}
+        ]},
+        {"name": qsTr("Romania"), "regions": [
+            {"name": qsTr("Romania"), "providerID": "RO"}
+        ]},
+        {"name": qsTr("Slovakia"), "regions": [
+            {"name": qsTr("Slovakia"), "providerID": "SK"}
+        ]},
+        {"name": qsTr("Slovenia"), "regions": [
+            {"name": qsTr("Slovenia"), "providerID": "SI"}
+        ]},
+        {"name": qsTr("Spain"), "regions": [
+            {"name": qsTr("Aragon"), "providerID": "ES-AR"},
+            {"name": qsTr("Catalonia"), "providerID": "ES-CT"},
+            {"name": qsTr("Val d'Aran"), "providerID": "ES-CT-L"},
+            {"name": qsTr("Other regions"), "providerID": "ES"}
+        ]},
+        {"name": qsTr("Sweden"), "regions": [
+            {"name": qsTr("Sweden"), "providerID": "SE"}
+        ]},
+        {"name": qsTr("Switzerland"), "regions": [
+            {"name": qsTr("Bernese and Fribourg Alps"), "providerID": "CH", "prefixes": ["CH-112", "CH-12"]},
+            {"name": qsTr("central part of the Northern flank of the Alps"), "providerID": "CH", "prefixes": ["CH-2"]},
+            {"name": qsTr("Eastern part of the Northern flank"), "providerID": "CH", "prefixes": ["CH-31", "CH-32"]},
+            {"name": qsTr("lower Valais and Vaud Alps"), "providerID": "CH", "prefixes": ["CH-111", "CH-13", "CH-41"]},
+            {"name": qsTr("Upper Valais"), "providerID": "CH", "prefixes": ["CH-42"]},
+            {"name": qsTr("northern and central Grisons"), "providerID": "CH", "prefixes": ["CH-5"]},
+            {"name": qsTr("Ticino and Moesano"), "providerID": "CH", "prefixes": ["CH-6"]},
+            {"name": qsTr("Engadine and southern valleys"), "providerID": "CH", "prefixes": ["CH-7"]},
+            {"name": qsTr("Jura"), "providerID": "CH", "prefixes": ["CH-8"]},
+            {"name": qsTr("Mittelland"), "providerID": "CH", "prefixes": ["CH-9"]}
+        ]},
+        {"name": qsTr("Ukraine"), "regions": [
+            {"name": qsTr("Ukraine"), "providerID": "UA"}
+        ]},
+        {"name": qsTr("United Kingdom"), "regions": [
+            {"name": qsTr("Scotland"), "providerID": "GB"}
+        ]}
+    ].sort(function(a, b) { return a.name.localeCompare(b.name) })
+
     ContextProperty {
        key: "Internet.NetworkState"
        onValueChanged: {
@@ -98,430 +187,42 @@ Page {
 
             ExpandingSectionGroup {
 
-                ExpandingSection {
-                    width: parent.width
+                Repeater {
+                    model: countries
 
-                    title: qsTr("Austria")
+                    ExpandingSection {
+                        id: section
+                        readonly property var country: modelData
 
-                    content.sourceComponent: Column {
                         width: parent.width
-                        BackgroundItem {
-                             id: bgndCarinthia
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-02", "country": qsTr("Austria"), "macroRegion": qsTr("Carinthia")})
+                        title: country.name
 
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Carinthia")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCarinthia.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
+                        content.sourceComponent: Column {
+                            width: section.width
 
-                        BackgroundItem {
-                             id: bgndNiederoestereich
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-03", "country": qsTr("Austria"), "macroRegion": qsTr("Niederösterreich")})
+                            Repeater {
+                                model: section.country.regions
 
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Niederösterreich")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndNiederoestereich.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
+                                BackgroundItem {
+                                    id: regionItem
+                                    onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {
+                                        "providerID": modelData.providerID,
+                                        "regionPrefixes": modelData.prefixes || [],
+                                        "country": section.country.name,
+                                        "macroRegion": modelData.name
+                                    })
 
-                        BackgroundItem {
-                             id: bgndOberoesterreich
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-04", "country": qsTr("Austria"), "macroRegion": qsTr("Oberösterreich")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Oberösterreich")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndOberoesterreich.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndSalzburg
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-05", "country": qsTr("Austria"), "macroRegion": qsTr("Salzburg")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Salzburg")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndSalzburg.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndSteiermark
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-06", "country": qsTr("Austria"), "macroRegion": qsTr("Styria")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Styria")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndSteiermark.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                            id: bgndTyrol
-                            onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-07", "country": qsTr("Austria"), "macroRegion": qsTr("Tyrol")})
-
-                            Label {
-                                x: Theme.horizontalPageMargin
-                                text: qsTr("Tyrol")
-                                anchors.verticalCenter: parent.verticalCenter
-                                color: bgndTyrol.highlighted ? Theme.highlightColor : Theme.primaryColor
+                                    Label {
+                                        x: Theme.horizontalPageMargin
+                                        width: parent.width - 2 * x
+                                        text: modelData.name
+                                        truncationMode: TruncationMode.Fade
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        color: regionItem.highlighted ? Theme.highlightColor : Theme.primaryColor
+                                    }
+                                }
                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndVorarlberg
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "AT-08", "country": qsTr("Austria"), "macroRegion": qsTr("Vorarlberg")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Vorarlberg")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndVorarlberg.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                    }
-                }
-
-                ExpandingSection {
-                    width: parent.width
-
-                    title: qsTr("France")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndAlpesDuNord
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "FR-06", "FR-07", "FR-08", "FR-09", "FR-10", "FR-11", "FR-12", "FR-14", "FR-15"], "country": qsTr("France"), "macroRegion": qsTr("Alpes du Nord")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Alpes du Nord")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndAlpesDuNord.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndAlpesDuSud
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-13", "FR-16", "FR-17", "FR-18", "FR-19", "FR-20", "FR-21", "FR-22", "FR-23"], "country": qsTr("France"), "macroRegion": qsTr("Alpes du Sud")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Alpes du Sud")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndAlpesDuSud.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndPyrenees
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-6", "FR-7"], "country": qsTr("France"), "macroRegion": qsTr("Pyrenees")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Pyrenees")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndPyrenees.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndCorse
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "FR", "regionPrefixes": ["FR-4"], "country": qsTr("France"), "macroRegion": qsTr("Corse")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Corse")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCorse.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                    }
-                }
-
-                ExpandingSection {
-                    width: parent.width
-
-                    title: qsTr("Germany")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndBavaria
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "DE-BY", "country": qsTr("Germany"), "macroRegion": qsTr("Bavaria")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Bavaria")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndBavaria.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                    }
-                }
-
-                ExpandingSection {
-                    width: parent.width
-
-                    title: qsTr("Italy")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndSTyrol
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "IT-32-BZ", "country": qsTr("Italy"), "macroRegion": qsTr("South Tyrol")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("South Tyrol")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndSTyrol.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndTrentino
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "IT-32-TN", "country": qsTr("Italy"), "macroRegion": qsTr("Trentino")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Trentino")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndTrentino.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-
-                        BackgroundItem {
-                             id: bgndVeneto
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "IT-34", "country": qsTr("Italy"), "macroRegion": qsTr("Veneto")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Veneto")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndVeneto.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                    }
-                }
-
-                ExpandingSection {
-
-                    width: parent.width
-
-                    title: qsTr("Slovenia")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndSi
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "SI", "country": qsTr("Slovenia"), "macroRegion": qsTr("Slovenia")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Slovenia")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndSi.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                    }
-                }
-
-                ExpandingSection {
-
-                    width: parent.width
-
-                    title: qsTr("Norway")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndNorway
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "NO", "country": qsTr("Norway"), "macroRegion": qsTr("Norway")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Norway")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndNorway.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                    }
-                }
-
-                ExpandingSection {
-
-                    width: parent.width
-
-                    title: qsTr("Spain")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndAran
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "ES-CT-L", "country": qsTr("Spain"), "macroRegion": qsTr("Val d'Aran")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Val d'Aran")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndAran.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                    }
-                }
-
-                ExpandingSection {
-
-                    width: parent.width
-
-                    title: qsTr("Switzerland")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndCHBEA
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-112", "CH-12"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Bernese and Fribourg Alps")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Bernese and Fribourg Alps")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHBEA.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHZAN
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-2"], "country": qsTr("Switzerland"), "macroRegion": qsTr("central part of the Northern flank of the Alps")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("central part of the Northern flank of the Alps")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHZAN.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHOAN
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-31", "CH-32"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Eastern part of the Northern flank")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Eastern part of the Northern flank")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHOAN.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHUWW
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-111", "CH-13", "CH-41"], "country": qsTr("Switzerland"), "macroRegion": qsTr("lower Valais and Vaud Alps")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("lower Valais and Vaud Alps")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHUWW.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHOW
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-42"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Upper Valais")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Upper Valais")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHOW.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHNB
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-5"], "country": qsTr("Switzerland"), "macroRegion": qsTr("northern and central Grisons")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("northern and central Grisons")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHNB.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHTES
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-6"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Ticino and Moesano")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Ticino and Moesano")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHTES.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHENG
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-7"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Engadine and southern valleys")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Engadine and southern valleys")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHENG.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHJUR
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-8"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Jura")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Jura")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHJUR.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                        BackgroundItem {
-                             id: bgndCHMittelland
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-9"], "country": qsTr("Switzerland"), "macroRegion": qsTr("Mittelland")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Mittelland")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndCHMittelland.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
-                    }
-
-                }
-
-                ExpandingSection {
-
-                    width: parent.width
-
-                    title: qsTr("Liechtenstein")
-
-                    content.sourceComponent: Column {
-                        width: parent.width
-                        BackgroundItem {
-                             id: bgndLiechtenstein
-                             onClicked: pageStack.push(Qt.resolvedUrl("RegionSelectPage.qml"), {"providerID": "CH", "regionPrefixes": ["CH-33"], "country": qsTr("Liechtenstein"), "macroRegion": qsTr("Lichtenstein")})
-
-                             Label {
-                                 x: Theme.horizontalPageMargin
-                                 text: qsTr("Liechtenstein")
-                                 anchors.verticalCenter: parent.verticalCenter
-                                 color: bgndLiechtenstein.highlighted ? Theme.highlightColor : Theme.primaryColor
-                             }
-                         }
+                        }
                     }
                 }
             }
