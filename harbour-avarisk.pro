@@ -22,10 +22,17 @@ DISTFILES += qml/harbour-avarisk.qml \
     qml/pages/BulletinView.qml \
     qml/pages/Education.qml \
     qml/pages/ElevationIcon.qml \
+    qml/pages/FavoriteItem.qml \
+    qml/pages/Favorites.qml \
     qml/pages/FirstPage.qml \
+    qml/pages/MapCanvas.qml \
+    qml/pages/MapPage.qml \
     qml/pages/TextSection.qml \
     qml/pages/pyCore.py \
+    qml/pages/favorites.py \
+    qml/pages/regionmap.py \
     qml/pages/regions.py \
+    qml/pages/map.json \
     qml/pages/avacore/*.py \
     qml/pages/avacore/*.json \
     qml/pages/avacore/png/*.py \

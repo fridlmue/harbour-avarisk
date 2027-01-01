@@ -267,6 +267,12 @@ Page {
 
         PullDownMenu {
             MenuItem {
+                readonly property bool isFavorite: favorites.contains(regionID)
+
+                text: isFavorite ? qsTr("Remove from favorites") : qsTr("Add to favorites")
+                onDelayedClick: isFavorite ? favorites.remove(regionID) : favorites.add(regionID)
+            }
+            MenuItem {
                 text: qsTr("Reload")
                 visible: connection == "connected"
                 onClicked: python.requestBulletin()

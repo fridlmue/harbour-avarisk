@@ -35,6 +35,14 @@
 <context>
     <name>BulletinView</name>
     <message>
+        <source>Add to favorites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Downloading...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -243,7 +251,69 @@
     </message>
 </context>
 <context>
+    <name>FavoriteItem</name>
+    <message>
+        <source>Move up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Favorites</name>
+    <message>
+        <source>Downloading...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloading %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 downloads failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reports are available offline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Report could not be requested</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FirstPage</name>
+    <message>
+        <source>Favorites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All regions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download favorites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>danger level for tomorrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This region was changed by EAWS, please select it again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Danger Map</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>About</source>
         <translation type="unfinished"></translation>
@@ -498,6 +568,33 @@
     </message>
     <message>
         <source>Scotland</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MapPage</name>
+    <message>
+        <source>Danger Map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No danger levels available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Searching position…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show tomorrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show today</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

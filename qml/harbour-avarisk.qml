@@ -35,4 +35,8 @@ ApplicationWindow
         property var validHeight: ""
     }
 
+    Favorites {
+        id: favorites
+    }
+
 }

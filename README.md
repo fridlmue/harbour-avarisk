@@ -104,5 +104,6 @@ avarisk(at)10hoch-6.de
 Assets have been taken from https://avalanche.report / https://gitlab.com/albina-euregio/albina-website (licensed under AGPL-3.0). The elevation and aspect icons are drawn by the app in the style of this website. It is great, that they started with providing high quality Avalanche Risk Assessments in a common open format in the international ALBINA project.
 Many thanks to the "CROSSRISK" project partners (in particular ZAMG https://www.zamg.ac.at/) for providing unifyed data at https://www.avalanche-warnings.eu/. 
 Big thanks to all the Avalanche Warning Services who provide the data open and for the great work they do and EAWS (https://www.avalanches.org/) for the standardization efforts.
+The map uses borders and places of [Natural Earth](https://www.naturalearthdata.com/) (public domain), region borders of [eaws-regions](https://gitlab.com/eaws/eaws-regions) (CC0) and the daily danger levels of https://avalanche.report.
 
 [screenshots]: https://github.com/fridlmue/harbour-avarisk/tree/main/screenshots

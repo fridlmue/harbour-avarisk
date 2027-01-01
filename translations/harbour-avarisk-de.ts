@@ -35,6 +35,14 @@
 <context>
     <name>BulletinView</name>
     <message>
+        <source>Add to favorites</source>
+        <translation>Zu Favoriten hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation>Aus Favoriten entfernen</translation>
+    </message>
+    <message>
         <source>Downloading...</source>
         <translation>Lädt...</translation>
     </message>
@@ -243,7 +251,69 @@
     </message>
 </context>
 <context>
+    <name>FavoriteItem</name>
+    <message>
+        <source>Move up</source>
+        <translation>Nach oben</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Nach unten</translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation>Aus Favoriten entfernen</translation>
+    </message>
+</context>
+<context>
+    <name>Favorites</name>
+    <message>
+        <source>Downloading...</source>
+        <translation>Lädt...</translation>
+    </message>
+    <message>
+        <source>Downloading %1 of %2</source>
+        <translation>Lade %1 von %2</translation>
+    </message>
+    <message>
+        <source>%1 of %2 downloads failed</source>
+        <translation>%1 von %2 Downloads fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Reports are available offline</source>
+        <translation>Berichte sind offline verfügbar</translation>
+    </message>
+    <message>
+        <source>Report could not be requested</source>
+        <translation>Bericht konnte nicht abgerufen werden</translation>
+    </message>
+</context>
+<context>
     <name>FirstPage</name>
+    <message>
+        <source>Favorites</source>
+        <translation>Favoriten</translation>
+    </message>
+    <message>
+        <source>All regions</source>
+        <translation>Alle Regionen</translation>
+    </message>
+    <message>
+        <source>Download favorites</source>
+        <translation>Favoriten herunterladen</translation>
+    </message>
+    <message>
+        <source>danger level for tomorrow</source>
+        <translation>Gefahrenstufe für morgen</translation>
+    </message>
+    <message>
+        <source>This region was changed by EAWS, please select it again</source>
+        <translation>Diese Region wurde von der EAWS geändert, bitte neu auswählen</translation>
+    </message>
+    <message>
+        <source>Danger Map</source>
+        <translation>Gefahrenkarte</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>Über</translation>
@@ -499,6 +569,33 @@
     <message>
         <source>Scotland</source>
         <translation>Schottland</translation>
+    </message>
+</context>
+<context>
+    <name>MapPage</name>
+    <message>
+        <source>Danger Map</source>
+        <translation>Gefahrenkarte</translation>
+    </message>
+    <message>
+        <source>No danger levels available</source>
+        <translation>Keine Gefahrenstufen verfügbar</translation>
+    </message>
+    <message>
+        <source>Searching position…</source>
+        <translation>Position wird gesucht …</translation>
+    </message>
+    <message>
+        <source>Show tomorrow</source>
+        <translation>Morgen anzeigen</translation>
+    </message>
+    <message>
+        <source>Show today</source>
+        <translation>Heute anzeigen</translation>
+    </message>
+    <message>
+        <source>Data: %1</source>
+        <translation>Daten: %1</translation>
     </message>
 </context>
 <context>

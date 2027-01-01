@@ -35,6 +35,14 @@
 <context>
     <name>BulletinView</name>
     <message>
+        <source>Add to favorites</source>
+        <translation>Ajouter aux favoris</translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation>Retirer des favoris</translation>
+    </message>
+    <message>
         <source>Downloading...</source>
         <translation>Téléchargement...</translation>
     </message>
@@ -92,7 +100,7 @@
     </message>
     <message>
         <source>Report could not be requested</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le bulletin n&apos;a pas pu être téléchargé</translation>
     </message>
     <message>
         <source>Danger Level</source>
@@ -243,7 +251,69 @@
     </message>
 </context>
 <context>
+    <name>FavoriteItem</name>
+    <message>
+        <source>Move up</source>
+        <translation>Vers le haut</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Vers le bas</translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation>Retirer des favoris</translation>
+    </message>
+</context>
+<context>
+    <name>Favorites</name>
+    <message>
+        <source>Downloading...</source>
+        <translation>Téléchargement...</translation>
+    </message>
+    <message>
+        <source>Downloading %1 of %2</source>
+        <translation>Téléchargement %1 sur %2</translation>
+    </message>
+    <message>
+        <source>%1 of %2 downloads failed</source>
+        <translation>%1 téléchargements sur %2 ont échoué</translation>
+    </message>
+    <message>
+        <source>Reports are available offline</source>
+        <translation>Les bulletins sont disponibles hors ligne</translation>
+    </message>
+    <message>
+        <source>Report could not be requested</source>
+        <translation>Le bulletin n&apos;a pas pu être téléchargé</translation>
+    </message>
+</context>
+<context>
     <name>FirstPage</name>
+    <message>
+        <source>Favorites</source>
+        <translation>Favoris</translation>
+    </message>
+    <message>
+        <source>All regions</source>
+        <translation>Toutes les régions</translation>
+    </message>
+    <message>
+        <source>Download favorites</source>
+        <translation>Télécharger les favoris</translation>
+    </message>
+    <message>
+        <source>danger level for tomorrow</source>
+        <translation>degré de danger pour demain</translation>
+    </message>
+    <message>
+        <source>This region was changed by EAWS, please select it again</source>
+        <translation>Cette région a été modifiée par l&apos;EAWS, veuillez la sélectionner à nouveau</translation>
+    </message>
+    <message>
+        <source>Danger Map</source>
+        <translation>Carte du danger</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>A propos</translation>
@@ -499,6 +569,33 @@
     <message>
         <source>Scotland</source>
         <translation>Écosse</translation>
+    </message>
+</context>
+<context>
+    <name>MapPage</name>
+    <message>
+        <source>Danger Map</source>
+        <translation>Carte du danger</translation>
+    </message>
+    <message>
+        <source>No danger levels available</source>
+        <translation>Aucun degré de danger disponible</translation>
+    </message>
+    <message>
+        <source>Searching position…</source>
+        <translation>Recherche de la position…</translation>
+    </message>
+    <message>
+        <source>Show tomorrow</source>
+        <translation>Afficher demain</translation>
+    </message>
+    <message>
+        <source>Show today</source>
+        <translation>Afficher aujourd&apos;hui</translation>
+    </message>
+    <message>
+        <source>Data: %1</source>
+        <translation>Données : %1</translation>
     </message>
 </context>
 <context>

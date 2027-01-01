@@ -191,7 +191,7 @@ def get_bulletin(region_id, locale, path, online=True):
     """
     Returns a JSON string with the CAAMLv6 bulletin for the region.
 
-    Keys: bulletin (None if unavailable), cached, expired
+    Keys: bulletin (None if unavailable), cached, downloaded, expired
     """
     lang = locale[:2].lower()
     providers = get_providers(region_id, lang)
@@ -200,6 +200,7 @@ def get_bulletin(region_id, locale, path, online=True):
 
     collection = None
     cached = False
+    downloaded = False
     if online:
         try:
             bulletins = download_bulletins(providers)
@@ -214,6 +215,7 @@ def get_bulletin(region_id, locale, path, online=True):
             for outdated in cache_dir.glob("*.pkl"):  # cache of app versions <= 0.9
                 outdated.unlink()
             cache_file.write_text(text, encoding="utf-8")
+            downloaded = True
 
     if collection is None and cache_file.is_file():
         cached = True
@@ -224,6 +226,7 @@ def get_bulletin(region_id, locale, path, online=True):
         {
             "bulletin": bulletin,
             "cached": cached,
+            "downloaded": downloaded,
             "expired": bulletin is not None and is_expired(bulletin),
         }
     )

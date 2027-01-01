@@ -118,10 +118,58 @@ Page {
         ]}
     ].sort(function(a, b) { return a.name.localeCompare(b.name) })
 
+    // favorites: {regionID, name, valid}, levels: {regionID: {level, tomorrow}}
+    property var favoriteRegions: []
+    property var favoriteLevels: ({})
+
+    function updateFavorites() {
+        favorites.describe(function(list) {
+            favoriteRegions = list || []
+        })
+        updateLevels()
+    }
+
+    function updateLevels() {
+        if (favorites.ids.length > 0) {
+            favorites.getLevels(connection === "connected" || connection === "", function(levels) {
+                favoriteLevels = levels || {}
+            })
+        }
+    }
+
+    function favoriteDescription(region) {
+        if (!region.valid) {
+            return qsTr("This region was changed by EAWS, please select it again")
+        }
+        var group = findGroup(region.regionID)
+        var parts = [group.country]
+        if (group.macroRegion !== group.country) {
+            parts.push(group.macroRegion)
+        }
+        if (favoriteLevels[region.regionID] && favoriteLevels[region.regionID].tomorrow) {
+            parts.push(qsTr("danger level for tomorrow"))
+        }
+        return parts.join(" · ")
+    }
+
+    onStatusChanged: if (status === PageStatus.Activating) updateLevels()
+    Component.onCompleted: updateFavorites()
+
+    Connections {
+        target: favorites
+        onIdsChanged: updateFavorites()
+    }
+
+    Connections {
+        target: Qt.application
+        onActiveChanged: if (Qt.application.active) updateLevels()
+    }
+
     ContextProperty {
        key: "Internet.NetworkState"
        onValueChanged: {
            connection = value
+           updateLevels()
        }
     }
 
@@ -138,31 +186,16 @@ Page {
            updateInterval: 10000
            active: true
            onPositionChanged: {
-               console.log(possrc.valid)
-               var coordinate = possrc.position.coordinate;
-               //positiontext.text = "Coordinate: " + coordinate.longitude + " " + coordinate.latitude
-               //var endp_url = "http://regresolve.10hoch-6.de/regresolve.cgi?lon=11.4041024&lat=47.2692124"
-               var endp_url = "http://regresolve.10hoch-6.de/regresolve.cgi?lon="+coordinate.longitude+"&lat="+coordinate.latitude
-
-               request(endp_url, function (o) {
-
-                       if (o.responseText != '') {
-                           possrc.stop();
-                           // log the json response
-                           //console.log(o.responseText);
-
-                           // translate response into object
-                           // var d = eval('new Object(' + o.responseText + ')');
-                           var d = JSON.parse(o.responseText);
-
-                           // access elements inside json object with dot notation
-                           //console.log(getRegionNameFromId(d.RegionID))
-                           getRegionNameFromId(d.RegionID)
-                   }
-               });
-
+               var coordinate = possrc.position.coordinate
+               if (!coordinate.isValid) {
+                   return
+               }
+               possrc.stop()
+               // the position does not leave the device
+               python.call('regionmap.find_region', [coordinate.longitude, coordinate.latitude], getRegionNameFromId)
            }
         }
+
 
         PullDownMenu {
             MenuItem {
@@ -177,6 +210,22 @@ Page {
                 text: qsTr("Know-How")
                 onClicked: pageStack.push(Qt.resolvedUrl("Education.qml"))
             }
+            MenuItem {
+                visible: favorites.ids.length > 0
+                enabled: !favorites.downloading
+                text: qsTr("Download favorites")
+                onClicked: favorites.downloadAll()
+            }
+            MenuItem {
+                text: qsTr("Danger Map")
+                onClicked: {
+                    var mapPage = pageStack.push(Qt.resolvedUrl("MapPage.qml"), {
+                        "connection": connection,
+                        "coordinate": possrc.position.coordinate
+                    })
+                    mapPage.regionSelected.connect(openBulletin)
+                }
+            }
         }
 
         Column {
@@ -186,6 +235,41 @@ Page {
 
             PageHeader {
                 title: qsTr("Show Bulletin for")
+            }
+
+            SectionHeader {
+                visible: favoriteRegions.length > 0
+                text: qsTr("Favorites")
+            }
+
+            Repeater {
+                model: favoriteRegions
+
+                FavoriteItem {
+                    name: modelData.name
+                    description: favoriteDescription(modelData)
+                    level: favoriteLevels[modelData.regionID] ? favoriteLevels[modelData.regionID].level : 0
+                    isFirst: index === 0
+                    isLast: index === favoriteRegions.length - 1
+                    onClicked: openBulletin(modelData.regionID)
+                    onMoved: favorites.move(modelData.regionID, offset)
+                    onRemoved: favorites.remove(modelData.regionID)
+                }
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                visible: favoriteRegions.length > 0 && text !== ""
+                text: favorites.downloadStatus
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.highlightColor
+            }
+
+            SectionHeader {
+                visible: favoriteRegions.length > 0
+                text: qsTr("All regions")
             }
 
             ExpandingSectionGroup {
@@ -260,7 +344,7 @@ Page {
                     width: parent.width * 1 / 3
                     // height: 3 * width * sourceSize.height / sourceSize.width
                     onPressed: {
-                        pageStack.push(Qt.resolvedUrl("BulletinView.qml"), {"regionID": determined_region_id, "regionName": determined_region_name, "country": "tbd_1", "macroRegion": "tbd_2", "connection": connection})
+                        openBulletin(determined_region_id)
                     }
                 }
 
@@ -292,15 +376,35 @@ Page {
         }
     }
 
-    function request(url, callback) {
-        var xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = (function(myxhr) {
-            return function() {
-                callback(myxhr);
+    // Returns names of the country and the group of a region in the list above
+    function findGroup(regionID) {
+        var found = {"country": "", "macroRegion": "", "length": 0}
+        countries.forEach(function(country) {
+            country.regions.forEach(function(group) {
+                (group.prefixes || [group.providerID]).forEach(function(prefix) {
+                    if (regionID.indexOf(prefix) === 0 && prefix.length > found.length) {
+                        found = {"country": country.name, "macroRegion": group.name, "length": prefix.length}
+                    }
+                })
+            })
+        })
+        return found
+    }
+
+    function openBulletin(regionID) {
+        var group = findGroup(regionID)
+        python.call('regions.get_name', [regionID, Qt.locale().name], function(name) {
+            if (pageStack.busy) {
+                return
             }
-        })(xhr);
-        xhr.open('GET', url, true);
-        xhr.send('');
+            pageStack.push(Qt.resolvedUrl("BulletinView.qml"), {
+                "regionID": regionID,
+                "regionName": name || regionID,
+                "country": group.country,
+                "macroRegion": group.macroRegion,
+                "connection": connection
+            })
+        })
     }
 
     function getRegionNameFromId(RegionID) {
@@ -322,6 +426,7 @@ Page {
         Component.onCompleted: {
             addImportPath(Qt.resolvedUrl('.'))
             importModule('regions', function () {})
+            importModule('regionmap', function () {})
         }
 
         onError: console.log('python error: ' + traceback)

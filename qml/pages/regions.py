@@ -49,6 +49,18 @@ def is_valid(region, today):
     return (not start or start <= today) and (not end or end > today)
 
 
+@lru_cache(maxsize=None)
+def get_valid_ids():
+    """Returns the IDs of all regions, which are currently in use"""
+    today = date.today().isoformat()
+    return {
+        region["id"]
+        for path in (DATA_DIR / "micro-regions_properties").glob("*_micro-regions.json")
+        for region in json.loads(path.read_text(encoding="utf-8"))
+        if is_valid(region, today)
+    }
+
+
 def sort_key(region_id):
     """Sorts SI-2 before SI-10"""
     return [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in region_id.split("-")]
