@@ -5,11 +5,11 @@
     <name>AboutPage</name>
     <message>
         <source>About avaRisk</source>
-        <translation>A props d&apos;avaRisk</translation>
+        <translation>À propos d&apos;avaRisk</translation>
     </message>
     <message>
         <source>SailfishOS Client for EAWS Avalanche Bulletins</source>
-        <translation>Client SailfishOS Client les bulletins Avalanche EAWS</translation>
+        <translation>Client SailfishOS pour les bulletins d&apos;avalanche de l&apos;EAWS</translation>
     </message>
     <message>
         <source>By Friedrich Mütschele</source>
@@ -17,15 +17,15 @@
     </message>
     <message>
         <source>Licensed under GNU GPLv3</source>
-        <translation>Sous Licence GNU GPLv3</translation>
+        <translation>Sous licence GNU GPLv3</translation>
     </message>
     <message>
         <source>Sources on GitHub</source>
-        <translation>Sources sous GitHub</translation>
+        <translation>Sources sur GitHub</translation>
     </message>
     <message>
         <source>Thanks to all the Avalanche Warning Services who provide the data open and for the great work they do! Stay careful and safe!</source>
-        <translation>Merci à tous les services d&apos;alerte avalanche (EAWS) qui fournissent des données libres et pour le travail fabuleux qu&apos;ils fournissent! Restez prudent!</translation>
+        <translation>Merci à tous les services d&apos;avertissement d&apos;avalanches qui mettent leurs données à disposition librement, et pour leur travail formidable ! Restez prudents !</translation>
     </message>
     <message>
         <source>Send E-Mail</source>
@@ -68,87 +68,87 @@
     </message>
     <message>
         <source>entire range</source>
-        <translation type="unfinished"></translation>
+        <translation>toutes altitudes</translation>
     </message>
     <message>
         <source>treeline</source>
-        <translation type="unfinished"></translation>
+        <translation>limite de la forêt</translation>
     </message>
     <message>
         <source>Reload</source>
-        <translation type="unfinished">Recharger</translation>
+        <translation>Recharger</translation>
     </message>
     <message>
         <source>Know-How</source>
-        <translation type="unfinished">Know-How</translation>
+        <translation>Know-How</translation>
     </message>
     <message>
         <source>Report</source>
-        <translation type="unfinished"></translation>
+        <translation>Bulletin</translation>
     </message>
     <message>
         <source>Offline Report - Check Validity Date</source>
-        <translation type="unfinished"></translation>
+        <translation>Bulletin hors ligne : vérifiez la date de validité</translation>
     </message>
     <message>
         <source>Valid time interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Période de validité</translation>
     </message>
     <message>
         <source>Report from</source>
-        <translation type="unfinished"></translation>
+        <translation>Bulletin du</translation>
     </message>
     <message>
         <source>Report could not be requested</source>
-        <translation type="unfinished">Le bulletin n&apos;a pas pu être téléchargé</translation>
+        <translation>Le bulletin n&apos;a pas pu être téléchargé</translation>
     </message>
     <message>
         <source>Danger Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Degré de danger</translation>
     </message>
     <message>
         <source>Elevation Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Altitude</translation>
     </message>
     <message>
         <source>Avalanche prone locations</source>
-        <translation type="unfinished"></translation>
+        <translation>Endroits dangereux</translation>
     </message>
     <message>
         <source>Avalanche Problem</source>
-        <translation type="unfinished"></translation>
+        <translation>Problèmes d&apos;avalanche</translation>
     </message>
     <message>
         <source>Danger Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Description du danger</translation>
     </message>
     <message>
         <source>Snowpack Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Manteau neigeux</translation>
     </message>
     <message>
         <source>Travel Advisory</source>
-        <translation type="unfinished"></translation>
+        <translation>Recommandations</translation>
     </message>
     <message>
         <source>Weather Forecast</source>
-        <translation type="unfinished"></translation>
+        <translation>Prévisions météo</translation>
     </message>
     <message>
         <source>Tendency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tendance</translation>
     </message>
     <message>
         <source>LEVEL</source>
-        <translation type="unfinished"></translation>
+        <translation>DEGRÉ</translation>
     </message>
     <message>
         <source>Maybe no report is provided for this region at the moment.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucun bulletin n&apos;est peut-être publié pour cette région actuellement.</translation>
     </message>
     <message>
         <source>No Internet connection and no report cached for this region</source>
-        <translation type="unfinished"></translation>
+        <translation>Pas de connexion Internet et aucun bulletin enregistré pour cette région</translation>
     </message>
     <message>
         <source>between %1 and %2</source>
@@ -222,11 +222,11 @@
     <name>Education</name>
     <message>
         <source>Danger Scale</source>
-        <translation>L&apos;échelle des risques</translation>
+        <translation>L&apos;échelle de danger</translation>
     </message>
     <message>
         <source>Avalanche Problems</source>
-        <translation>Les problèmes d&apos;Avalanche</translation>
+        <translation>Les problèmes d&apos;avalanche</translation>
     </message>
     <message>
         <source>EAWS Matrix</source>
@@ -234,7 +234,7 @@
     </message>
     <message>
         <source>Danger Patterns</source>
-        <translation>Modèles des risques</translation>
+        <translation>Situations de danger typiques</translation>
     </message>
     <message>
         <source>Avalanche Sizes</source>
@@ -250,11 +250,11 @@
     </message>
     <message>
         <source>Update your Avalanche Knowledge by visiting the Education pages on www.avalanche.report by the Avalanche Warning Services of Tirol, Südtirol and Trentino.</source>
-        <translation>Améliorez vos connaissances sur les avalanches, en visitant les pages Education de www.avalanche.report, par Service Alerte Avanche du Tirol, Südtirol et du Trentino</translation>
+        <translation>Améliorez vos connaissances sur les avalanches en visitant les pages de formation de www.avalanche.report, proposées par les services d&apos;avertissement d&apos;avalanches du Tyrol, du Tyrol du Sud et du Trentin.</translation>
     </message>
     <message>
         <source>What is an avalanche danger scale?</source>
-        <translation>Qu&apos;est-ce qu&apos;une échelle de risque d&apos;avalanche ?</translation>
+        <translation>Qu&apos;est-ce qu&apos;une échelle de danger d&apos;avalanche ?</translation>
     </message>
     <message>
         <source>How do they occur in the terrain?</source>
@@ -417,7 +417,7 @@
     </message>
     <message>
         <source>About</source>
-        <translation>A propos</translation>
+        <translation>À propos</translation>
     </message>
     <message>
         <source>Show Bulletin for</source>
@@ -429,31 +429,31 @@
     </message>
     <message>
         <source>Carinthia</source>
-        <translation type="unfinished"></translation>
+        <translation>Carinthie</translation>
     </message>
     <message>
         <source>Niederösterreich</source>
-        <translation type="unfinished"></translation>
+        <translation>Basse-Autriche</translation>
     </message>
     <message>
         <source>Oberösterreich</source>
-        <translation type="unfinished"></translation>
+        <translation>Haute-Autriche</translation>
     </message>
     <message>
         <source>Salzburg</source>
-        <translation type="unfinished"></translation>
+        <translation>Salzbourg</translation>
     </message>
     <message>
         <source>Styria</source>
-        <translation type="unfinished"></translation>
+        <translation>Styrie</translation>
     </message>
     <message>
         <source>Tyrol</source>
-        <translation type="unfinished"></translation>
+        <translation>Tyrol</translation>
     </message>
     <message>
         <source>Vorarlberg</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorarlberg</translation>
     </message>
     <message>
         <source>Germany</source>
@@ -461,7 +461,7 @@
     </message>
     <message>
         <source>Bavaria</source>
-        <translation type="unfinished"></translation>
+        <translation>Bavière</translation>
     </message>
     <message>
         <source>Italy</source>
@@ -469,11 +469,11 @@
     </message>
     <message>
         <source>South Tyrol</source>
-        <translation type="unfinished"></translation>
+        <translation>Tyrol du Sud</translation>
     </message>
     <message>
         <source>Trentino</source>
-        <translation type="unfinished"></translation>
+        <translation>Trentin</translation>
     </message>
     <message>
         <source>Know-How</source>
@@ -485,7 +485,7 @@
     </message>
     <message>
         <source>Val d&apos;Aran</source>
-        <translation type="unfinished"></translation>
+        <translation>Val d&apos;Aran</translation>
     </message>
     <message>
         <source>Switzerland</source>
@@ -497,7 +497,7 @@
     </message>
     <message>
         <source>Bernese and Fribourg Alps</source>
-        <translation type="unfinished"></translation>
+        <translation>Alpes bernoises et fribourgeoises</translation>
     </message>
     <message>
         <source>central part of the Northern flank of the Alps</source>
@@ -509,23 +509,23 @@
     </message>
     <message>
         <source>lower Valais and Vaud Alps</source>
-        <translation>Bas Valais et Canton de Vaud</translation>
+        <translation>Bas-Valais et Alpes vaudoises</translation>
     </message>
     <message>
         <source>Upper Valais</source>
-        <translation>Haut Valais</translation>
+        <translation>Haut-Valais</translation>
     </message>
     <message>
         <source>northern and central Grisons</source>
-        <translation>Régions centrale et Nord du Grison</translation>
+        <translation>Nord et centre des Grisons</translation>
     </message>
     <message>
         <source>Ticino and Moesano</source>
-        <translation type="unfinished"></translation>
+        <translation>Tessin et Moesano</translation>
     </message>
     <message>
         <source>Engadine and southern valleys</source>
-        <translation type="unfinished"></translation>
+        <translation>Engadine et vallées méridionales</translation>
     </message>
     <message>
         <source>Jura</source>
@@ -533,7 +533,7 @@
     </message>
     <message>
         <source>Mittelland</source>
-        <translation type="unfinished"></translation>
+        <translation>Plateau suisse</translation>
     </message>
     <message>
         <source>Finland</source>
@@ -541,47 +541,47 @@
     </message>
     <message>
         <source>France</source>
-        <translation type="unfinished"></translation>
+        <translation>France</translation>
     </message>
     <message>
         <source>Alpes du Nord</source>
-        <translation type="unfinished"></translation>
+        <translation>Alpes du Nord</translation>
     </message>
     <message>
         <source>Alpes du Sud</source>
-        <translation type="unfinished"></translation>
+        <translation>Alpes du Sud</translation>
     </message>
     <message>
         <source>Pyrenees</source>
-        <translation type="unfinished"></translation>
+        <translation>Pyrénées</translation>
     </message>
     <message>
         <source>Corse</source>
-        <translation type="unfinished"></translation>
+        <translation>Corse</translation>
     </message>
     <message>
         <source>Slovenia</source>
-        <translation type="unfinished"></translation>
+        <translation>Slovénie</translation>
     </message>
     <message>
         <source>Norway</source>
-        <translation type="unfinished"></translation>
+        <translation>Norvège</translation>
     </message>
     <message>
         <source>Update Position</source>
-        <translation type="unfinished"></translation>
+        <translation>Actualiser la position</translation>
     </message>
     <message>
         <source>Region by GPS-Position</source>
-        <translation type="unfinished"></translation>
+        <translation>Région selon la position GPS</translation>
     </message>
     <message>
         <source>Bulletin</source>
-        <translation type="unfinished"></translation>
+        <translation>Bulletin</translation>
     </message>
     <message>
         <source>Couldn&apos;t resolve Region</source>
-        <translation type="unfinished"></translation>
+        <translation>La région n&apos;a pas pu être déterminée</translation>
     </message>
     <message>
         <source>Veneto</source>
