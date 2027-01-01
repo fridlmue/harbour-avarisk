@@ -14,8 +14,8 @@ Recommends: sailfish-components-webview-qt5-pickers
 # << macros
 
 Summary:    SailfishOS Client for EAWS Avalanche Bulletins
-Version:    0.9
-Release:    5
+Version:    1.0
+Release:    1
 Group:      Qt/Qt
 License:    GPL3
 URL:        https://github.com/fridlmue/harbour-avaRisk
