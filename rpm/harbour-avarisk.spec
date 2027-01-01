@@ -6,11 +6,20 @@
 Name:       harbour-avarisk
 
 # >> macros
-# Optional: not installed by default since SFOS 5.3 and not available on all devices.
-# popups and pickers are needed, but not required by the main package.
+# Needed for the Know-How pages, not installed by default since SFOS 5.3. popups and
+# pickers are not required by the main package.
+# The Jolla Store only allows Requires. Build with "--without webview" for devices
+# which don't offer these packages, the app shows a link to the pages there.
+%bcond_without webview
+%if %{with webview}
+Requires:   sailfish-components-webview-qt5
+Requires:   sailfish-components-webview-qt5-popups
+Requires:   sailfish-components-webview-qt5-pickers
+%else
 Recommends: sailfish-components-webview-qt5
 Recommends: sailfish-components-webview-qt5-popups
 Recommends: sailfish-components-webview-qt5-pickers
+%endif
 # << macros
 
 Summary:    SailfishOS Client for EAWS Avalanche Bulletins
@@ -59,6 +68,8 @@ rm -rf %{buildroot}
 %qmake5_install
 
 # >> install post
+# pyAvaCore contains an executable script, which would add a dependency on /usr/bin/env
+find %{buildroot}%{_datadir}/%{name} -name '*.py' -exec chmod 644 {} +
 # << install post
 
 desktop-file-install --delete-original       \
