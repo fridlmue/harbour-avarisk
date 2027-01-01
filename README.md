@@ -37,6 +37,8 @@ Austria:
 
 Czech Republic (CZ)
 
+Finland (danger ratings only)
+
 France (FR)
 
 Germany:
@@ -82,10 +84,6 @@ Ukraine
 
 United Kingdom: Scotland (EN)
 
-### Regions, that can't be implemented at the moment
-
-- Finland: danger levels are only published as a map image (https://en.ilmatieteenlaitos.fi/avalanche-forecast). pyAvaCore needs OCR to get the date of the map, which is not available on SailfishOS.
-
 ### Additional Regions:
 For other Regions (in Europe) I need local help to figure out if the local Avalanche Warning Service releases an XML in the CAAML-Format (http://caaml.org/Schemas/V5.0/Profiles/BulletinEAWS/). Then I need the Link to the XML (if available also for different Languages) and the names of all the "micro regions" that are served in that bulletin/XML. This is normally an ID and a Name (e.g. from TYROL: "AT-07-08" - "Zentrale Lechtaler Alpen", can be found here: https://lawinen.report/education/handbook).
 
@@ -103,7 +101,7 @@ Licensed under GNU GPLv3
 avarisk(at)10hoch-6.de
 
 ## Credits
-Assets have been taken from https://avalanche.report / https://gitlab.com/albina-euregio/albina-website. It is great, that they started with providing high quality Avalanche Risk Assessments in a common open format in the international ALBINA project.
+Assets have been taken from https://avalanche.report / https://gitlab.com/albina-euregio/albina-website (licensed under AGPL-3.0). The elevation and aspect icons are drawn by the app in the style of this website. It is great, that they started with providing high quality Avalanche Risk Assessments in a common open format in the international ALBINA project.
 Many thanks to the "CROSSRISK" project partners (in particular ZAMG https://www.zamg.ac.at/) for providing unifyed data at https://www.avalanche-warnings.eu/. 
 Big thanks to all the Avalanche Warning Services who provide the data open and for the great work they do and EAWS (https://www.avalanches.org/) for the standardization efforts.
 

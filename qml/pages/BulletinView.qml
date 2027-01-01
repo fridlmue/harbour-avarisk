@@ -162,7 +162,7 @@ Page {
         return qsTr("entire range")
     }
 
-    function elevationIcon(elevation) {
+    function elevationRange(elevation) {
         var range = "all"
         if (elevation && elevation.lowerBound && elevation.upperBound) {
             range = "middle"
@@ -171,7 +171,7 @@ Page {
         } else if (elevation && elevation.upperBound) {
             range = "below"
         }
-        return "qrc:///res/warning-pictos/levels_" + range + ".png"
+        return range
     }
 
     function formatTime(time) {
@@ -237,51 +237,20 @@ Page {
 
             spacing: Theme.paddingMedium
 
-            Rectangle {
-                visible: aspects.length > 0
-                color: "white"
-                width: Theme.iconSizeLarge
-                height: Theme.iconSizeLarge
-
-                Repeater {
-                    model: aspects.filter(function(aspect) { return aspect !== "n/a" })
-                    Image {
-                        source: "qrc:///res/expositions/exposition_" + modelData.toLowerCase() + ".png"
-                        width: Theme.iconSizeLarge
-                        height: Theme.iconSizeLarge
-                    }
-                }
-
-                Image {
-                    source: "qrc:///res/expositions/exposition_bg.png"
-                    width: Theme.iconSizeLarge
-                    height: Theme.iconSizeLarge
-                }
+            AspectIcon {
+                visible: parent.aspects.length > 0
+                aspects: parent.aspects
             }
 
-            Rectangle {
+            ElevationIcon {
                 visible: elevation !== null
-                color: "white"
-                width: Theme.iconSizeLarge
-                height: Theme.iconSizeLarge
-
-                Image {
-                    source: elevationIcon(elevation)
-                    width: Theme.iconSizeLarge
-                    height: Theme.iconSizeLarge
-                }
-            }
-
-            Image {
-                // arrow up: above, arrow down: below
-                visible: elevation !== null && !(elevation.lowerBound && elevation.upperBound)
-                anchors.verticalCenter: parent.verticalCenter
-                source: "image://theme/icon-s-unfocused-down"
-                rotation: (elevation && elevation.lowerBound) ? 180 : 0
+                range: elevationRange(elevation)
+                lowerText: elevation && elevation.lowerBound ? boundText(elevation.lowerBound) : ""
+                upperText: elevation && elevation.upperBound ? boundText(elevation.upperBound) : ""
             }
 
             Label {
-                visible: elevation !== null
+                visible: elevation !== null && elevationRange(elevation) === "all"
                 anchors.verticalCenter: parent.verticalCenter
                 text: elevationText(elevation)
                 font.pixelSize: Theme.fontSizeSmall
@@ -419,20 +388,13 @@ Page {
                         visible: danger.low !== danger.high
                         text: qsTr("Elevation Data")
                     }
-                    Row {
+                    ElevationIcon {
                         x: Theme.horizontalPageMargin
                         visible: danger.low !== danger.high
-                        spacing: Theme.paddingMedium
-
-                        Image {
-                            source: "qrc:///res/warning-pictos/levels_" + danger.low + "_" + danger.high + ".png"
-                            width: Theme.iconSizeLarge
-                            height: sourceSize.width > 0 ? width * sourceSize.height / sourceSize.width : 0
-                        }
-                        Label {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: elevationText(danger.elevation)
-                        }
+                        low: danger.low
+                        high: danger.high
+                        lowerText: elevationText(danger.elevation)
+                        fontSize: Theme.fontSizeMedium
                     }
 
                     // Avalanche prone locations, if not given by the avalanche problems

@@ -15,6 +15,7 @@
 
 import QtQuick 2.2
 import Sailfish.Silica 1.0
+import "../pages"
 
 CoverBackground {
 
@@ -75,10 +76,11 @@ CoverBackground {
                 text: coverExchange.validHeight
                 font.pixelSize: Theme.fontSizeSmall
             }
-            Image {
-                source: "qrc:///res/warning-pictos/levels_" + coverExchange.dangerL + "_" + coverExchange.dangerH + ".png"
-                width: Theme.iconSizeMedium
-                height: width * sourceSize.height / sourceSize.width
+            ElevationIcon {
+                visible: high > 0 || low > 0
+                low: coverExchange.dangerL || 0
+                high: coverExchange.dangerH || 0
+                iconHeight: Theme.iconSizeMedium
             }
 
         }

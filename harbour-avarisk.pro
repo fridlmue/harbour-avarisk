@@ -18,8 +18,10 @@ SOURCES += src/harbour-avarisk.cpp
 
 DISTFILES += qml/harbour-avarisk.qml \
     qml/cover/CoverPage.qml \
+    qml/pages/AspectIcon.qml \
     qml/pages/BulletinView.qml \
     qml/pages/Education.qml \
+    qml/pages/ElevationIcon.qml \
     qml/pages/FirstPage.qml \
     qml/pages/TextSection.qml \
     qml/pages/pyCore.py \
@@ -43,71 +45,7 @@ DISTFILES += qml/harbour-avarisk.qml \
     res/danger-levels/level_3.png \
     res/danger-levels/level_4.png \
     res/danger-levels/level_5.png \
-    res/expositions/Exposition/exposition_e.png \
-    res/expositions/Exposition/exposition_n.png \
-    res/expositions/Exposition/exposition_ne.png \
-    res/expositions/Exposition/exposition_s.png \
-    res/expositions/Exposition/exposition_se.png \
-    res/expositions/exposition_bg.png \
-    res/expositions/exposition_bg_ch.png \
-    res/expositions/exposition_e.png \
-    res/expositions/exposition_ene.png \
-    res/expositions/exposition_ese.png \
-    res/expositions/exposition_n.png \
-    res/expositions/exposition_ne.png \
-    res/expositions/exposition_nne.png \
-    res/expositions/exposition_nnw.png \
-    res/expositions/exposition_nw.png \
-    res/expositions/exposition_s.png \
-    res/expositions/exposition_se.png \
-    res/expositions/exposition_sse.png \
-    res/expositions/exposition_ssw.png \
-    res/expositions/exposition_sw.png \
-    res/expositions/exposition_w.png \
-    res/expositions/exposition_wnw.png \
-    res/expositions/exposition_wsw.png \
     res/harbour-avarisk.png \
-    res/warning-pictos/Elevation/levels_all.png \
-    res/warning-pictos/levels_0_0.png \
-    res/warning-pictos/levels_0_1.png \
-    res/warning-pictos/levels_0_2.png \
-    res/warning-pictos/levels_0_3.png \
-    res/warning-pictos/levels_0_4.png \
-    res/warning-pictos/levels_0_5.png \
-    res/warning-pictos/levels_1_0.png \
-    res/warning-pictos/levels_1_1.png \
-    res/warning-pictos/levels_1_2.png \
-    res/warning-pictos/levels_1_3.png \
-    res/warning-pictos/levels_1_4.png \
-    res/warning-pictos/levels_1_5.png \
-    res/warning-pictos/levels_2_0.png \
-    res/warning-pictos/levels_2_1.png \
-    res/warning-pictos/levels_2_2.png \
-    res/warning-pictos/levels_2_3.png \
-    res/warning-pictos/levels_2_4.png \
-    res/warning-pictos/levels_2_5.png \
-    res/warning-pictos/levels_3_0.png \
-    res/warning-pictos/levels_3_1.png \
-    res/warning-pictos/levels_3_2.png \
-    res/warning-pictos/levels_3_3.png \
-    res/warning-pictos/levels_3_4.png \
-    res/warning-pictos/levels_3_5.png \
-    res/warning-pictos/levels_4_0.png \
-    res/warning-pictos/levels_4_1.png \
-    res/warning-pictos/levels_4_2.png \
-    res/warning-pictos/levels_4_3.png \
-    res/warning-pictos/levels_4_4.png \
-    res/warning-pictos/levels_4_5.png \
-    res/warning-pictos/levels_5_0.png \
-    res/warning-pictos/levels_5_1.png \
-    res/warning-pictos/levels_5_2.png \
-    res/warning-pictos/levels_5_3.png \
-    res/warning-pictos/levels_5_4.png \
-    res/warning-pictos/levels_5_5.png \
-    res/warning-pictos/levels_above.png \
-    res/warning-pictos/levels_all.png \
-    res/warning-pictos/levels_below.png \
-    res/warning-pictos/levels_middle.png \
     rpm/harbour-avarisk.changes.in \
     rpm/harbour-avarisk.changes.run.in \
     rpm/harbour-avarisk.spec \

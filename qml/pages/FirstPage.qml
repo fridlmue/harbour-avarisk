@@ -43,6 +43,9 @@ Page {
         {"name": qsTr("Czech Republic"), "regions": [
             {"name": qsTr("Czech Republic"), "providerID": "CZ"}
         ]},
+        {"name": qsTr("Finland"), "regions": [
+            {"name": qsTr("Finland"), "providerID": "FI"}
+        ]},
         {"name": qsTr("France"), "regions": [
             {"name": qsTr("Alpes du Nord"), "providerID": "FR", "prefixes": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "FR-06", "FR-07", "FR-08", "FR-09", "FR-10", "FR-11", "FR-12", "FR-14", "FR-15"]},
             {"name": qsTr("Alpes du Sud"), "providerID": "FR", "prefixes": ["FR-13", "FR-16", "FR-17", "FR-18", "FR-19", "FR-20", "FR-21", "FR-22", "FR-23"]},

@@ -365,6 +365,10 @@
         <translation>Mittelland</translation>
     </message>
     <message>
+        <source>Finland</source>
+        <translation>Finnland</translation>
+    </message>
+    <message>
         <source>France</source>
         <translation>Frankreich</translation>
     </message>

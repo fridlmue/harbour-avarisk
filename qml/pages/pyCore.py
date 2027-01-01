@@ -33,14 +33,13 @@ from avacore.pyAvaCore import BulletinProvider
 
 socket.setdefaulttimeout(30)
 
-# Bulletin files offered by pyAvaCore. FI is missing on purpose: pyAvaCore reads the danger
-# levels from a map image, and needs OCR (tesseract) to get the date of the map.
+# Bulletin files offered by pyAvaCore
 PROVIDER_REGIONS = (
     "AD",
     "AT-02", "AT-03", "AT-04", "AT-05", "AT-06", "AT-07", "AT-08",
     "CH", "CZ", "DE-BY",
     "ES", "ES-AR", "ES-CT", "ES-CT-L",
-    "FR", "GB", "IS",
+    "FI", "FR", "GB", "IS",
     "IT-21", "IT-23", "IT-25", "IT-25-SO-LI", "IT-32-BZ", "IT-32-TN", "IT-34", "IT-36", "IT-57",
     "IT-MeteoMont",
     "NO", "PL", "PL-12", "RO", "SE", "SI", "SK", "UA",
@@ -54,6 +53,7 @@ PROVIDER_LANGUAGES = {"PL": ["pl", "en"]}
 
 # Providers with timestamps in local time without time zone
 PROVIDER_TIMEZONES = {
+    "FI": "Europe/Helsinki",
     "GB": "Europe/London",
     "IT-25-SO-LI": "Europe/Rome",
     "NO": "Europe/Oslo",
