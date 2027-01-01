@@ -85,7 +85,7 @@ Ukraine
 United Kingdom: Scotland (EN)
 
 ### Additional Regions:
-For other Regions (in Europe) I need local help to figure out if the local Avalanche Warning Service releases an XML in the CAAML-Format (http://caaml.org/Schemas/V5.0/Profiles/BulletinEAWS/). Then I need the Link to the XML (if available also for different Languages) and the names of all the "micro regions" that are served in that bulletin/XML. This is normally an ID and a Name (e.g. from TYROL: "AT-07-08" - "Zentrale Lechtaler Alpen", can be found here: https://lawinen.report/education/handbook).
+The bulletins are downloaded by [pyAvaCore](https://gitlab.com/albina-euregio/pyAvaCore), which converts them to [CAAMLv6](http://caaml.org/Schemas/BulletinEAWS/v6.0/json/CAAMLv6_BulletinEAWS.json). The region names and borders are taken from [eaws-regions](https://gitlab.com/eaws/eaws-regions). All regions supported by pyAvaCore are available in the app, so another region has to be added there first. Please create an Issue if a region is missing or not shown correctly.
 
 ## Know-How
 The Know-How pages show https://avalanche.report/education in a WebView. The website needs SailfishOS 5.2 or later (Gecko 115), the pages stay empty with older versions. The WebView is optional, the app shows the link to the page on devices without it.

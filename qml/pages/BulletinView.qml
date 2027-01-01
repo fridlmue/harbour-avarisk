@@ -38,6 +38,8 @@ Page {
     property bool cached: false
     property bool expired: false
     property bool busy: false
+    property string bulletinJson: ""
+    property var requestTime: null
     property string statusText: qsTr("Downloading...")
 
     readonly property var dangerValues: {
@@ -187,6 +189,7 @@ Page {
                 "level": Math.max(a.level, b.level),
                 "low": Math.max(a.low, b.low),
                 "high": Math.max(a.high, b.high),
+                "noSnow": a.noSnow || b.noSnow,
                 "elevation": b.level > a.level ? (b.elevation || a.elevation) : (a.elevation || b.elevation)
             }
         })
@@ -194,11 +197,42 @@ Page {
         coverExchange.country = country
         coverExchange.region = macroRegion
         coverExchange.microRegion = regionName
-        coverExchange.levelText = qsTr("LEVEL")
+        coverExchange.levelText = worst.level > 0 ? qsTr("LEVEL") : dangerLevelText(worst)
         coverExchange.dangerMain = worst.level
         coverExchange.dangerH = worst.high
         coverExchange.dangerL = worst.low
         coverExchange.validHeight = elevationText(worst.elevation)
+        coverExchange.validUntil = getEndTime()
+    }
+
+    function getEndTime() {
+        return (hasBulletin && bulletin.validTime && bulletin.validTime.endTime) || null
+    }
+
+    function checkExpired() {
+        var endTime = getEndTime()
+        expired = !!endTime && new Date(endTime) < new Date()
+    }
+
+    // Requests the bulletin again, if the page was left open for a while
+    function refresh() {
+        checkExpired()
+        var minutes = (new Date() - requestTime) / 60000
+        if (!busy && (minutes >= 60 || (minutes >= 5 && (expired || !hasBulletin)))) {
+            python.requestBulletin()
+        }
+    }
+
+    Connections {
+        target: Qt.application
+        onActiveChanged: if (Qt.application.active && requested && status === PageStatus.Active) refresh()
+    }
+
+    Timer {
+        interval: 60000
+        repeat: true
+        running: hasBulletin
+        onTriggered: checkExpired()
     }
 
     ContextProperty {
@@ -215,9 +249,13 @@ Page {
     }
 
     onStatusChanged: {
-        if (status === PageStatus.Activating && !requested) {
-            requested = true
-            python.requestBulletin()
+        if (status === PageStatus.Activating) {
+            if (requested) {
+                refresh()
+            } else {
+                requested = true
+                python.requestBulletin()
+            }
         }
     }
 
@@ -523,6 +561,7 @@ Page {
             // the state may be unknown yet; failed downloads fall back to the cache anyway
             var online = connection == "connected" || connection == ""
             busy = true
+            requestTime = new Date()
             statusText = qsTr("Downloading...")
 
             call('pyCore.get_bulletin', [regionID, Qt.locale().name, StandardPaths.cache, online], function(json) {
@@ -531,11 +570,17 @@ Page {
 
                 if (result.bulletin) {
                     cached = result.cached
-                    expired = result.expired
-                    bulletin = result.bulletin
+                    // keep the scroll position if nothing changed
+                    var text = JSON.stringify(result.bulletin)
+                    if (text !== bulletinJson) {
+                        bulletinJson = text
+                        bulletin = result.bulletin
+                    }
+                    checkExpired()
                     updateCover()
                 } else {
                     bulletin = null
+                    bulletinJson = ""
                     statusText = online ? qsTr("Maybe no report is provided for this region at the moment.")
                                         : qsTr("No Internet connection and no report cached for this region")
                 }

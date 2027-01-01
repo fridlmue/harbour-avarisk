@@ -214,12 +214,18 @@ def get_bulletin(region_id, locale, path, online=True):
             cache_dir.mkdir(parents=True, exist_ok=True)
             for outdated in cache_dir.glob("*.pkl"):  # cache of app versions <= 0.9
                 outdated.unlink()
-            cache_file.write_text(text, encoding="utf-8")
+            # keep the previous file if writing is interrupted
+            temporary = cache_file.with_suffix(".tmp")
+            temporary.write_text(text, encoding="utf-8")
+            temporary.replace(cache_file)
             downloaded = True
 
     if collection is None and cache_file.is_file():
-        cached = True
-        collection = json.loads(cache_file.read_text(encoding="utf-8"))
+        try:
+            collection = json.loads(cache_file.read_text(encoding="utf-8"))
+            cached = True
+        except ValueError:
+            logging.exception("Unreadable cache file %s", cache_file)
 
     bulletin = find_bulletin((collection or {}).get("bulletins", []), region_id)
     return json.dumps(

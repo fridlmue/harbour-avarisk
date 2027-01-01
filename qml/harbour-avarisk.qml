@@ -33,6 +33,22 @@ ApplicationWindow
         property var dangerH: ""
         property var dangerL: ""
         property var validHeight: ""
+        property var validUntil: null
+        property bool expired: false
+
+        function checkExpired() {
+            expired = !!validUntil && new Date(validUntil) < new Date()
+        }
+
+        onValidUntilChanged: checkExpired()
+    }
+
+    // The cover stays visible for a long time, so the validity has to be checked regularly
+    Timer {
+        interval: 60000
+        repeat: true
+        running: !!coverExchange.validUntil
+        onTriggered: coverExchange.checkExpired()
     }
 
     Favorites {

@@ -108,7 +108,10 @@ def get_ratings(day, path, online, max_age=0):
             for old in directory.glob("*.json"):
                 if old.stem < date.today().isoformat():
                     old.unlink()
-            cache.write_text(json.dumps(ratings), encoding="utf-8")
+            # keep the previous file if writing is interrupted
+            temporary = cache.with_suffix(".tmp")
+            temporary.write_text(json.dumps(ratings), encoding="utf-8")
+            temporary.replace(cache)
             return ratings
         except HTTPError as e:
             if e.code == 404:

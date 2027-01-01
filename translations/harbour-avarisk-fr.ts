@@ -212,6 +212,13 @@
     </message>
 </context>
 <context>
+    <name>CoverPage</name>
+    <message>
+        <source>No longer valid</source>
+        <translation>Plus valable</translation>
+    </message>
+</context>
+<context>
     <name>Education</name>
     <message>
         <source>Danger Scale</source>
