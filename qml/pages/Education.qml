@@ -13,23 +13,67 @@
     along with avaRisk. If not, see <http://www.gnu.org/licenses/>.
 */
 
-import QtQuick 2.2
+import QtQuick 2.6
 import Sailfish.Silica 1.0
 
 Page {
 
-    property ListModel educationList: ListModel{
-        ListElement {topic: qsTr("Danger Scale");                        link: "danger-scale"}
-        ListElement {topic: qsTr("Avalanche Problems");                  link: "avalanche-problems"}
-        ListElement {topic: qsTr("EAWS Matrix");                         link: "matrix"}
-        ListElement {topic: qsTr("Avalanche Sizes");                     link: "avalanche-sizes"}
-        ListElement {topic: qsTr("Danger Patterns");                     link: "danger-patterns"}
+    // topics in the order of https://avalanche.report/education
+    readonly property var topics: [
+        {"topic": qsTr("Danger Scale"), "subPage": "danger-scale",
+         "description": qsTr("What is an avalanche danger scale?")},
+        {"topic": qsTr("Avalanche Problems"), "subPage": "avalanche-problems",
+         "description": qsTr("How do they occur in the terrain?")},
+        {"topic": qsTr("Danger Patterns"), "subPage": "danger-patterns",
+         "description": qsTr("10 typical, repetitive and usually obvious danger situations")},
+        {"topic": qsTr("EAWS Matrix"), "subPage": "matrix",
+         "description": qsTr("Determining avalanche danger in an objective way")},
+        {"topic": qsTr("Snowpack Stability"), "subPage": "snowpack-stability",
+         "description": qsTr("The four classes of snowpack stability")},
+        {"topic": qsTr("Frequency"), "subPage": "frequency",
+         "description": qsTr("The four classes of frequency")},
+        {"topic": qsTr("Avalanche Sizes"), "subPage": "avalanche-sizes",
+         "description": qsTr("The five classes of avalanche sizes")},
+        {"topic": qsTr("Workflow"), "subPage": "workflow",
+         "description": qsTr("Unifying the ways of working")},
+        {"topic": qsTr("Handbook"), "subPage": "handbook",
+         "description": qsTr("Possibilities and limits of the avalanche report")},
+        {"topic": qsTr("Spatial and Temporal Scale"), "subPage": "spatio-temporal-scale",
+         "description": qsTr("What's the scale?")},
+        {"topic": qsTr("Glossary"), "subPage": "glossary",
+         "description": qsTr("The world's largest glossary on snow and avalanches")}
+    ]
+
+    // The WebView is an optional package since SFOS 5.3, show a notice with the address without it
+    function openTopic(topic, subPage) {
+        var url = Qt.resolvedUrl("EducationPage.qml")
+        var component = Qt.createComponent(url)
+        if (component.status === Component.Error) {
+            console.warn(component.errorString())
+            url = Qt.resolvedUrl("EducationLinkPage.qml")
+        }
+        pageStack.push(url, { "topic": topic, "address": address(subPage) })
+    }
+
+    // The website uses one host per language
+    function address(subPage) {
+        var hosts = {
+            "ca": "ca.avalanche.report",
+            "de": "lawinen.report",
+            "es": "es.avalanche.report",
+            "fr": "fr.avalanche.report",
+            "it": "valanghe.report",
+            "oc": "oc.avalanche.report",
+            "sl": "sl.avalanche.report"
+        }
+        var host = hosts[Qt.locale().name.substring(0, 2)] || "avalanche.report"
+        return "https://" + host + "/education/" + subPage
     }
 
     SilicaListView {
         VerticalScrollDecorator {}
 
-        model: educationList
+        model: topics
 
         anchors.fill: parent
         header: PageHeader {
@@ -38,34 +82,42 @@ Page {
         }
 
         delegate: BackgroundItem {
-            id: educationListViewDelegate
+            id: delegate
 
-            onClicked: pageStack.push(Qt.resolvedUrl("WebViewPage.qml"), {"subPage": link, "topic": topic})
-            //onClicked: {
-            //    Qt.openUrlExternally("https://" + qsTr("avalanche.report") + "/education/" + link);
-            //}
+            height: labels.height + 2 * Theme.paddingMedium
+            onClicked: openTopic(modelData.topic, modelData.subPage)
 
-            Label {
+            Column {
+                id: labels
                 x: Theme.horizontalPageMargin
-                text: topic
+                width: parent.width - 2 * x
                 anchors.verticalCenter: parent.verticalCenter
-                color: educationListViewDelegate.highlighted ? Theme.highlightColor : Theme.primaryColor
-            }
 
+                Label {
+                    width: parent.width
+                    text: modelData.topic
+                    truncationMode: TruncationMode.Fade
+                    color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
+                }
+                Label {
+                    width: parent.width
+                    text: modelData.description
+                    wrapMode: Text.Wrap
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: delegate.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
+                }
+            }
         }
 
-        Label {
-
-            width: parent.width - (2 * Theme.horizontalPageMargin)
+        footer: Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2 * x
+            topPadding: Theme.paddingLarge
+            bottomPadding: Theme.paddingLarge
             wrapMode: Text.Wrap
-            anchors {
-                horizontalCenter: parent.horizontalCenter
-                bottom: parent.bottom
-            }
             text: qsTr("Update your Avalanche Knowledge by visiting the Education pages on www.avalanche.report by the Avalanche Warning Services of Tirol, Südtirol and Trentino.")
             font.pixelSize: Theme.fontSizeSmall
         }
-
     }
 
     Image {

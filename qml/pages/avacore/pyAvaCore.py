@@ -1,139 +1,169 @@
 """
-    Copyright (C) 2021 Friedrich Mütschele and other contributors
-    This file is part of pyAvaCore.
-    pyAvaCore is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-    pyAvaCore is distributed in the hope that it will be useful, 
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-    GNU General Public License for more details.
-    You should have received a copy of the GNU General Public License
-    along with pyAvaCore. If not, see <http://www.gnu.org/licenses/>.
+Copyright (C) 2022 Friedrich Mütschele and other contributors
+This file is part of pyAvaCore.
+pyAvaCore is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+pyAvaCore is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+You should have received a copy of the GNU General Public License
+along with pyAvaCore. If not, see <http://www.gnu.org/licenses/>.
 """
 
-import configparser
-from datetime import datetime
-from urllib import parse
-from urllib.parse import urlparse
-from urllib.request import urlopen
-from pathlib import Path
-import re
+import dataclasses
+import datetime as dt
 import json
-import logging
-import typing
+from datetime import datetime
+import pkgutil
+from warnings import warn
+from typing import Optional, List, Tuple, TypedDict
 
+import avacore.processors
 from avacore.avabulletin import AvaBulletin
-from avacore.processor_fr import process_reports_fr, process_all_reports_fr
-from avacore.processor_ch import process_reports_ch
-from avacore.processor_it import process_reports_it, process_all_reports_it
-from avacore.processor_uk import process_reports_uk
-from avacore.processor_norway import process_reports_no, process_all_reports_no
-from avacore.processor_caamlv5 import parse_xml, parse_xml_bavaria, parse_xml_vorarlberg
+from avacore.avabulletins import Bulletins
 
-config = configparser.ConfigParser()
-config.read(f'{__file__}.ini')
 
-### XML-Helpers
+def get_bulletins(region_id, *, date="", lang="en") -> Bulletins:
+    """
+    returns Bulletins object for requested region_id and provider information
+    """
+    warn("Use BulletinProvider.get().download_bulletins() instead", DeprecationWarning)
+    provider = BulletinProvider.get(region_id, date=date, lang=lang)
+    return provider.download_bulletins()
 
-def get_xml_as_et(url):
-    '''
-    returns the xml-file from url as ElementTree
-    '''
 
-    with urlopen(url) as response:
-        response_content = response.read()
-    try:
-        try:
-            import xml.etree.cElementTree as ET
-        except ImportError:
-            import xml.etree.ElementTree as ET
-        root = ET.fromstring(response_content.decode('utf-8'))
-    except Exception as r_e:
-        print('error parsing ElementTree: ' + str(r_e))
-    return root
-
-def get_reports(region_id, local='en', cache_path=str(Path('cache')), from_cache=False):
-    '''
+def get_reports(region_id, lang="en") -> Tuple[List[AvaBulletin], str, str]:
+    """
     returns array of AvaReports for requested region_id and provider information
-    '''
+    """
+    warn("Use BulletinProvider.get().download_bulletins() instead", DeprecationWarning)
+    bulletins = get_bulletins(region_id=region_id, lang=lang)
+    provider = bulletins.customData["provider"]
+    url = bulletins.customData["url"]
+    return bulletins.bulletins, provider, url
 
-    url = ''
-    if region_id.startswith("FR"):
-        if region_id == "FR":
-            reports = process_all_reports_fr()
+
+@dataclasses.dataclass
+class BulletinProvider:
+    lang: str
+    name: str
+    region: str
+    url: str
+    website: str
+    languages: List[str] = dataclasses.field(default_factory=list)
+
+    def download_bulletins(self) -> Bulletins:
+        """
+        Downloads, augments and returns requested Avalanche Bulletins
+        """
+        processor = avacore.processors.new_processor(self.region)
+        processor.url = self.url
+        if self.lang:
+            processor.lang = self.lang
+        reports = processor.process_bulletin(self.region)
+        reports.append_raw_data(processor.raw_data_format, processor.raw_data)
+        reports.bulletins = [
+            report
+            for report in reports.bulletins
+            if any(
+                region.startswith(self.region) for region in report.get_region_list()
+            )
+        ]
+        reports.append_provider(self.name, self.website)
+        reports.append_main_date()
+        return reports
+
+    @classmethod
+    def get(cls, region_id, *, date="", lang="") -> "BulletinProvider":
+        """
+        returns the valid URL for requested region_id
+        """
+        if region_id == "IT-MeteoMont":
+            region = ConfigRegion.of_config("IT-21")
+            aws_name = "METEOMONT Carabinieri"
+        elif region_id == "IT-25-SO-LI":
+            region = ConfigRegion.of_config("IT-25-SO-LI")
+            aws_name = "ALPSOLUT"
         else:
-            reports = process_reports_fr(region_id)
-        provider = "Rédigé par Météo-France avec la contribution des observateurs du réseau nivo-météorologique. Partenariat : "\
-            + "ANMSM (Maires de Stations de Montagne), DSF (Domaines Skiables de France), "\
-            + "ADSP (Directeurs de Pistes et de la Sécurité des Stations de Sports d'Hiver) et autres acteurs de la montagne."
-    elif region_id.startswith("CH"):
-        reports = process_reports_ch(lang=local, path=cache_path, cached=from_cache)
-        url, provider = get_report_url(region_id, local)
-    elif region_id.startswith('IT-') and not region_id.startswith('IT-32-BZ') and not region_id.startswith('IT-32-TN'):
-        if region_id == 'IT-AINEVA':
-            reports = process_all_reports_it()
-        elif region_id == 'IT-21' or region_id == 'IT-23' or region_id == 'IT-25' or region_id == 'IT-34' or region_id == 'IT-36' or region_id == 'IT-57':
-            reports = process_all_reports_it(region_prefix=region_id)
-        else:
-            reports = process_reports_it(region_id)
-        provider = "AINEVA: aineva.it"
-    elif region_id.startswith("NO"):
-        if region_id == 'NO':
-            reports = process_all_reports_no(region_id)
-        else:
-            reports = process_reports_no(region_id)
-        provider = "varsom.no"
-    elif region_id.startswith("GB"):
-        reports = process_reports_uk()
-        provider = "Scottish Avalanche Information Service"
-        # url = "https://www.sais.gov.uk/api?action=getForecast"
-    else:
-        url, provider = get_report_url(region_id, local)
+            region = ConfigRegion.of_config(
+                {
+                    "NO-3016": "NO",
+                    "PL-01": "PL",
+                    "PL-02": "PL",
+                    "PL-03": "PL",
+                }.get(region_id, region_id)
+            )
+            aws_name = "AINEVA" if region_id.startswith("IT") else ""
+        aws = region["aws"]
+        if aws_name:
+            aws = [a for a in aws if aws_name in a["name"]]
+        if len(aws) != 1:
+            raise ValueError()
+        urls = aws[0]["url"]
+        url = urls["api:date"] if date else urls.get(f"api:{lang}", urls["api"])
+        url = url.format(
+            date=date or datetime.today().date(),
+            lang=lang,
+            region=region_id,
+            micro_region="{micro_region}",  # set in some processors
+        )
+        website = urls.get(
+            lang, next(url for (la, url) in urls.items() if len(la) == 2)
+        )
 
-        logging.info('Fetching %s', url)
-        root = get_xml_as_et(url)
-
-        if region_id.startswith("SI"):
-            reports = parse_xml_bavaria(root, "slovenia")
-        else:
-            reports = parse_xml(root)
-    return reports, provider, url
+        return BulletinProvider(
+            lang=lang,
+            name=aws[0]["name"],
+            region=region_id,
+            url=url,
+            website=website,
+            languages=urls.get("api:lang", []),
+        )
 
 
-def get_report_url(region_id, local=''): #You can ignore "provider" return value by url, _ = getReportsUrl
-    '''
-    returns the valid URL for requested region_id
-    '''
-    
-    region_id_prefix = region_id
-    while not region_id_prefix in config.keys():
-        if region_id_prefix.startswith('SI'):
-            region_id_prefix = 'SI'
-        else:
-            region_id_prefix = '-'.join(region_id_prefix.split('-')[:-1])
-    
-    name = config[region_id_prefix]['name']
-    url = config[region_id_prefix]['url']
-    if f'url.{local}' in config[region_id_prefix]:
-        url = config[region_id_prefix][f'url.{local}']
-    netloc = urlparse(url).netloc
-    if "DE" == local.upper():
-        provider = f"Die dargestellten Informationen werden über eine API auf {netloc} abgefragt. Diese wird bereitgestellt von: {name}."
-    else:
-        provider = f"The displayed information is provided by an open data API on {netloc} by: {name}"
-    return url, provider
+class ConfigURL(TypedDict):
+    mail: Optional[str] = None
+    en: Optional[str] = None
+    de: Optional[str] = None
+    api: str = ""
+    # api:date
+    api_date: Optional[str] = None
+    # api:lang: languages offered by api
+    api_lang: Optional[List[str]] = None
 
 
+class ConfigAws(TypedDict):
+    name: str
+    url: ConfigURL
 
-class JSONEncoder(json.JSONEncoder):
-    """JSON serialization of datetime"""
-    def default(self, obj):
-        if isinstance(obj, datetime):
-            return obj.isoformat()
-        try:
-            return obj.toJSON()
-        except: # pylint: disable=bare-except
-            return obj.__dict__
 
+class ConfigRegion(TypedDict):
+    id: str
+    aws: List[ConfigAws]
+
+    @classmethod
+    def of_config(cls, region_id) -> "ConfigRegion":
+        json_bytes = pkgutil.get_data(__package__, "pyAvaCore.py.json")
+        json_str = json_bytes.decode(encoding="utf-8")
+        config: List["ConfigRegion"] = json.loads(json_str)
+        return next(c for c in config if c["id"] == region_id)
+
+
+def parse_dates(date_str: str) -> List[str]:
+    """Parses a singleton date, a space separated list of dates or a date interval"""
+    if not date_str:
+        return [None]
+    if "/" not in date_str:
+        return date_str.split()
+    # ISO 8601 interval
+    [start_str, end_str] = date_str.split("/")
+    start_date = dt.date.fromisoformat(start_str)
+    end_date = dt.date.fromisoformat(end_str)
+    dates: List[str] = []
+    while start_date <= end_date:
+        dates.append(start_date.isoformat())
+        start_date += dt.timedelta(days=1)
+    return dates

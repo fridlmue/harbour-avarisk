@@ -1,0 +1,158 @@
+[
+  {
+    "id": "DE-BY-52",
+    "start_date": "2021-10-01",
+    "end_date": null,
+    "id_alt": null,
+    "bbox": [
+      12.4516,
+      47.6247,
+      12.9025,
+      47.8283
+    ]
+  },
+  {
+    "id": "DE-BY-43",
+    "start_date": "2021-10-01",
+    "end_date": null,
+    "id_alt": null,
+    "bbox": [
+      11.934,
+      47.6011,
+      12.2081,
+      47.7733
+    ]
+  },
+  {
+    "id": "DE-BY-30",
+    "start_date": null,
+    "end_date": null,
+    "id_alt": "BYWFK",
+    "bbox": [
+      10.9283,
+      47.3935,
+      11.6071,
+      47.5826
+    ]
+  },
+  {
+    "id": "DE-BY-12",
+    "start_date": "2021-10-01",
+    "end_date": null,
+    "id_alt": null,
+    "bbox": [
+      10.0834,
+      47.2702,
+      10.4767,
+      47.5244
+    ]
+  },
+  {
+    "id": "DE-BY-51",
+    "start_date": "2021-10-01",
+    "end_date": null,
+    "id_alt": null,
+    "bbox": [
+      12.138,
+      47.6685,
+      12.6535,
+      47.8207
+    ]
+  },
+  {
+    "id": "DE-BY-42",
+    "start_date": "2021-10-01",
+    "end_date": null,
+    "id_alt": null,
+    "bbox": [
+      11.5496,
+      47.5789,
+      12.0162,
+      47.7677
+    ]
+  },
+  {
+    "id": "DE-BY-41",
+    "start_date": "2021-10-01",
+    "end_date": null,
+    "id_alt": null,
+    "bbox": [
+      11.0923,
+      47.4814,
+      11.5922,
+      47.7535
+    ]
+  },
+  {
+    "id": "DE-BY-20",
+    "start_date": null,
+    "end_date": null,
+    "id_alt": "BYAMM",
+    "bbox": [
+      10.6911,
+      47.4759,
+      11.1899,
+      47.6668
+    ]
+  },
+  {
+    "id": "DE-BY-11",
+    "start_date": "2021-10-01",
+    "end_date": null,
+    "id_alt": null,
+    "bbox": [
+      9.9656,
+      47.3931,
+      10.6987,
+      47.6232
+    ]
+  },
+  {
+    "id": "DE-BY-60",
+    "start_date": null,
+    "end_date": null,
+    "id_alt": "BYBGD",
+    "bbox": [
+      12.7586,
+      47.4634,
+      13.0982,
+      47.7229
+    ]
+  },
+  {
+    "id": "DE-BY-50",
+    "start_date": null,
+    "end_date": "2021-10-01",
+    "id_alt": "BYCHG",
+    "bbox": [
+      12.138,
+      47.6247,
+      12.9025,
+      47.8283
+    ]
+  },
+  {
+    "id": "DE-BY-40",
+    "start_date": null,
+    "end_date": "2021-10-01",
+    "id_alt": "BYBVA",
+    "bbox": [
+      11.0923,
+      47.4814,
+      12.2081,
+      47.7733
+    ]
+  },
+  {
+    "id": "DE-BY-10",
+    "start_date": null,
+    "end_date": "2021-10-01",
+    "id_alt": "BYALL",
+    "bbox": [
+      9.9656,
+      47.2702,
+      10.6987,
+      47.6232
+    ]
+  }
+]

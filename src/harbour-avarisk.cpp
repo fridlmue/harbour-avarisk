@@ -17,9 +17,22 @@
 #include <QtQuick>
 #endif
 
+#include <QGuiApplication>
+#include <QQuickView>
+#include <QScopedPointer>
 #include <sailfishapp.h>
 
 int main(int argc, char *argv[])
 {
-    return SailfishApp::main(argc, argv);
+    QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
+    // Has to match [X-Sailjail] in harbour-avarisk.desktop, as the sandbox only
+    // gives access to the cache directory with these names
+    app->setOrganizationName(QStringLiteral("io.github.fridlmue"));
+    app->setApplicationName(QStringLiteral("avarisk"));
+
+    QScopedPointer<QQuickView> view(SailfishApp::createView());
+    view->setSource(SailfishApp::pathToMainQml());
+    view->show();
+
+    return app->exec();
 }

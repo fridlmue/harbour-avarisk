@@ -15,6 +15,7 @@
 
 import QtQuick 2.2
 import Sailfish.Silica 1.0
+import "../pages"
 
 CoverBackground {
 
@@ -58,7 +59,27 @@ CoverBackground {
             opacity: 0.0
         }
 
+        Label {
+            visible: coverExchange.expired
+            width: parent.width
+            text: qsTr("No longer valid")
+            color: Theme.highlightColor
+            font.pixelSize: Theme.fontSizeSmall
+            wrapMode: Text.Wrap
+        }
+
+        // no rating
+        Label {
+            visible: !coverExchange.dangerMain
+            width: parent.width
+            text: coverExchange.levelText
+            opacity: coverExchange.expired ? Theme.opacityLow : 1.0
+            wrapMode: Text.Wrap
+        }
+
         Grid {
+            visible: !!coverExchange.dangerMain
+            opacity: coverExchange.expired ? Theme.opacityLow : 1.0
             columns: 2
             spacing: Theme.paddingLarge
             anchors.leftMargin: Theme.paddingLarge
@@ -67,18 +88,19 @@ CoverBackground {
                 font.pixelSize: Theme.fontSizeLarge
             }
             Image {
-                source: "qrc:///res/danger-levels/level_" + coverExchange.dangerMain + ".png"
+                source: coverExchange.dangerMain ? "qrc:///res/danger-levels/level_" + coverExchange.dangerMain + ".png" : ""
                 width: Theme.iconSizeMedium
-                height: width * sourceSize.height / sourceSize.width
+                height: sourceSize.width > 0 ? width * sourceSize.height / sourceSize.width : 0
             }
             Label {
                 text: coverExchange.validHeight
                 font.pixelSize: Theme.fontSizeSmall
             }
-            Image {
-                source: "qrc:///res/warning-pictos/levels_" + coverExchange.dangerL + "_" + coverExchange.dangerH + ".png"
-                width: Theme.iconSizeMedium
-                height: width * sourceSize.height / sourceSize.width
+            ElevationIcon {
+                visible: high > 0 || low > 0
+                low: coverExchange.dangerL || 0
+                high: coverExchange.dangerH || 0
+                iconHeight: Theme.iconSizeMedium
             }
 
         }

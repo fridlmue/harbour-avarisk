@@ -16,9 +16,11 @@
 import QtQuick 2.2
 import Sailfish.Silica 1.0
 import org.freedesktop.contextkit 1.0
+import io.thp.pyotherside 1.5
 
 Page {
-    property ListModel regionList
+    property string providerID
+    property var regionPrefixes: []
     property string country
     property string macroRegion 
     property string connection
@@ -36,7 +38,7 @@ Page {
 
         VerticalScrollDecorator {}
 
-        model: regionList
+        model: ListModel { id: regionModel }
 
         anchors.fill: parent
         header: PageHeader {
@@ -46,17 +48,31 @@ Page {
         delegate: BackgroundItem {
             id: firstListViewDelegate
 
-            onClicked: pageStack.push(Qt.resolvedUrl("BulletinView.qml"), {"regionID": RegionID, "regionName": region, "country": country, "macroRegion": macroRegion, "connection": connection, "pm_only": false})
+            onClicked: pageStack.push(Qt.resolvedUrl("BulletinView.qml"), {"regionID": model.regionID, "regionName": model.name, "country": country, "macroRegion": macroRegion, "connection": connection})
 
             Label {
                 x: Theme.horizontalPageMargin
-                text: region
+                text: model.name
                 anchors.verticalCenter: parent.verticalCenter
                 color: firstListViewDelegate.highlighted ? Theme.highlightColor : Theme.primaryColor
             }
 
         }
 
+    }
+
+    Python {
+        Component.onCompleted: {
+            addImportPath(Qt.resolvedUrl('.'))
+            importModule('regions', function () {})
+            call('regions.get_regions', [providerID, regionPrefixes, Qt.locale().name], function(regions) {
+                for (var i = 0; i < regions.length; i++) {
+                    regionModel.append(regions[i])
+                }
+            })
+        }
+
+        onError: console.log('python error: ' + traceback)
     }
 
     Image {

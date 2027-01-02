@@ -12,199 +12,227 @@
     You should have received a copy of the GNU General Public License
     along with avaRisk. If not, see <http://www.gnu.org/licenses/>.
 """
+
 """
-    The Python Code is responsible for correct parsing of the CAAML-XML.
-    The dafault Parsing part is for CAAML-XMLs like used in a wide area of
-    Austria.
-    Special Implementation is done for other Regions.
+Glue code between the QML UI and pyAvaCore.
+
+Bulletins are downloaded by pyAvaCore, cached as CAAMLv6 JSON and handed to
+the UI as CAAMLv6 JSON. The UI only depends on the CAAMLv6 schema.
 """
 
-import pyotherside
-import threading
-import pickle
 import json
-from datetime import datetime
+import logging
+import socket
+from datetime import datetime, timezone
 from pathlib import Path
-from avacore import pyAvaCore
+from urllib.error import HTTPError
+from zoneinfo import ZoneInfo
 
-def fetch_cached_report(region_id, local, path, pm=False):
+from avacore.avabulletin import DangerRating
+from avacore.pyAvaCore import BulletinProvider
 
-    '''checks for a region_id if a local copy of this report is available at path at language local'''
+socket.setdefaulttimeout(30)
 
-    matching_report = ''
-    matching_report_pm = ''
+# Bulletin files offered by pyAvaCore
+PROVIDER_REGIONS = (
+    "AD",
+    "AT-02", "AT-03", "AT-04", "AT-05", "AT-06", "AT-07", "AT-08",
+    "CH", "CZ", "DE-BY",
+    "ES", "ES-AR", "ES-CT", "ES-CT-L",
+    "FI", "FR", "GB", "IS",
+    "IT-21", "IT-23", "IT-25", "IT-25-SO-LI", "IT-32-BZ", "IT-32-TN", "IT-34", "IT-36", "IT-57",
+    "IT-MeteoMont",
+    "NO", "PL", "PL-12", "RO", "SE", "SI", "SK", "UA",
+)
 
-    if Path(path + '/reports/'+region_id+local+'.pkl').is_file():
-        with open(path + '/reports/'+region_id+local+'.pkl', 'rb') as input_file:
-             matching_report = pickle.load(input_file)
+# Regions served by another provider than their ID suggests
+PROVIDER_EXCEPTIONS = {"ES-CT-L-04": "ES-CT"}
 
-    if Path(path + '/reports/'+region_id+local+'_pm.pkl').is_file():
-        with open(path + '/reports/'+region_id+local+'_pm.pkl', 'rb') as input_file:
-            matching_report_pm = pickle.load(input_file)
-            if not matching_report.rep_date == matching_report_pm.rep_date:
-                matching_report_pm = ''
+# Providers with a limited choice of languages, which is not announced by pyAvaCore
+PROVIDER_LANGUAGES = {"PL": ["pl", "en"]}
 
-    return matching_report, matching_report_pm
+# Providers with timestamps in local time without time zone
+PROVIDER_TIMEZONES = {
+    "FI": "Europe/Helsinki",
+    "GB": "Europe/London",
+    "IT-25-SO-LI": "Europe/Rome",
+    "NO": "Europe/Oslo",
+    "SE": "Europe/Stockholm",
+}
 
-def issue_report(region_id, local, path, from_cache=False, cli_out=False, send_other_side=True, pm=False):
+# Providers with a separate download per micro region
+SINGLE_REGION_PROVIDERS = ("FR", "NO")
 
-    '''function to issue report from remote or local cache. Caches local.'''
 
-    # url = "https://api.avalanche.report/albina/api/bulletins"
-    pyotherside.send('error', 'Info: local :' +local.lower())
-    reports = []
-    provider = ""
-    matching_report_pm = ''
+def get_provider_id(region_id):
+    """Returns the ID of the pyAvaCore provider for a micro region"""
+    if region_id in PROVIDER_EXCEPTIONS:
+        return PROVIDER_EXCEPTIONS[region_id]
+    matches = [p for p in PROVIDER_REGIONS if region_id == p or region_id.startswith(p + "-")]
+    if not matches:
+        raise ValueError("Unsupported region " + region_id)
+    return max(matches, key=len)
 
-    cached = True
-    if not from_cache:
 
-        # if "CH-" in region_id:
-        #    reports.extend(pyAvaCore.get_reports_ch(path))
+def get_providers(region_id, lang):
+    """
+    Returns the pyAvaCore providers for a micro region, one per language in order of preference.
 
-        # else:
-        #    url, provider = pyAvaCore.get_report_url(region_id, local)
+    Some of the announced languages may not be available, so there can be several candidates.
+    """
+    provider_id = get_provider_id(region_id)
+    offered = (
+        PROVIDER_LANGUAGES.get(provider_id)
+        or BulletinProvider.get(provider_id, lang=lang).languages
+    )
+    languages = [x for x in dict.fromkeys([lang, "en"] + offered) if x in offered] or [lang]
+    providers = [BulletinProvider.get(provider_id, lang=x) for x in languages]
 
-        region_id_short = region_id
-        if "AT-07" in region_id:
-            region_id_short = 'AT-07'
+    if provider_id in SINGLE_REGION_PROVIDERS:
+        for provider in providers:
+            provider.region = region_id
+    return providers
 
-        if "IT-32-BZ" in region_id:
-            region_id_short = 'IT-32-BZ'
 
-        if "IT-32-TN" in region_id:
-            region_id_short = 'IT-32-TN'
-        # Kärnten
-        if region_id.startswith("AT-02"):
-            region_id_short = 'AT-02'
-
-        # Salzburg
-        if region_id.startswith("AT-05"):
-            region_id_short = 'AT-05'
-
-        # Steiermark
-        if region_id.startswith("AT-06"):
-            region_id_short = 'AT-06'
-
-        # Oberösterreich
-        if region_id.startswith("AT-04"):
-            region_id_short = 'AT-04'
-
-        # Niederösterreich
-        if region_id.startswith("AT-03"):
-            region_id_short = 'AT-03'
-
-        #Vorarlberg Neu
-        if region_id.startswith("AT-08"):
-            region_id_short = 'AT-08'
-
-        #Bavaria - neu
-        if region_id.startswith("DE-BY"):
-            region_id_short = 'DE-BY'
-
-        #Val d'Aran
-        if region_id.startswith("ES-CT-L"):
-            region_id_short = 'ES-CT-L'
-
-        if region_id.startswith("SI"):
-            region_id_short = 'SI'
-
-        if region_id.startswith("CH"):
-                region_id_short = 'CH'
-
+def download_bulletins(providers):
+    """Downloads the bulletins in the first available language"""
+    for provider in providers:
         try:
-            reports_r, provider, url = pyAvaCore.get_reports(region_id_short, local=local.lower()[0:2], cache_path=path)
-            reports.extend(reports_r)
-            pyotherside.send('error', 'local :' +local.lower())
-        except Exception as e:
-            pyotherside.send('error', str(e))
-            matching_report, matching_report_pm = fetch_cached_report(region_id, local, path)
+            return provider.download_bulletins()
+        except HTTPError as e:
+            if e.code != 404 or provider is providers[-1]:
+                raise
+            logging.warning("No bulletins for %s in %s", provider.region, provider.lang)
 
 
-        Path(path + "/reports/").mkdir(parents=True, exist_ok=True)
+def normalize_times(bulletins, timezone_name):
+    """Adds missing time zones and removes fractions of seconds, which QML can't parse"""
 
-        for report in reports:
-            for current_region_id in report.get_region_list():
-                pm_marker = ''
-                if hasattr(report, 'predecessor_id'):
-                    pm_marker = '_pm'
-                with open(path + '/reports/' + current_region_id + local + pm_marker + '.pkl', 'wb') as f:
-                    pickle.dump(report, f, pickle.HIGHEST_PROTOCOL)
-                if current_region_id == region_id:
-                    if not hasattr(report, 'predecessor_id'):
-                        matching_report = report
-                        cached = False
-        for report in reports:
-            if hasattr(report, 'predecessor_id'):
-                if matching_report.bulletinID in report.predecessor_id:
-                    matching_report_pm = report
+    def fix(value):
+        if value is None:
+            return None
+        if value.tzinfo is None and timezone_name:
+            value = value.replace(tzinfo=ZoneInfo(timezone_name))
+        return value.replace(microsecond=0)
 
-    else:
-        matching_report, matching_report_pm = fetch_cached_report(region_id, local, path)
-
-    if send_other_side:
-        send_to_other_side(matching_report, matching_report_pm, provider, cached)
-
-    if cli_out:
-        pyAvaCore.cli_print_report(matching_report, provider, cached)
-
-def dumper(obj):
-    """JSON serialization of datetime"""
-    if isinstance(obj, datetime):
-        return obj.isoformat()
-    try:
-        return obj.toJSON()
-    except: # pylint: disable=bare-except
-        return obj.__dict__
-
-def send_to_other_side(matching_report, matching_report_pm, provider, cached): # Should be part of avaRisk not pyAvaCore
-
-    '''Sends out result using pyotherside'''
-
-    import pyotherside
-    try:
-        matching_report
-    except NameError:
-        pyotherside.send('dangerLevel', "Problem resolving Region")
-        pyotherside.send('provider', "Couldn't find the RegionID in the Report. Probably it is not served at the moment.")
-
-        pyotherside.send('finished', False)
-    else:
-        reports = [matching_report, matching_report_pm]
-        json_dump = json.dumps(reports, default=dumper, indent=2)
-        pyotherside.send('AvaReport', json_dump)
-
-        pyotherside.send('cached', cached)
-        pyotherside.send('finished', True)
-
-def sel_report_text(report_texts, searched_type):
-    for text in report_texts:
-        if text.text_type == searched_type:
-            return text.text_content
-    return ''
-
-class Downloader:
-
-    '''Enables Assynchronous DL or request of report from chache'''
-
-    def __init__(self):
-        self.bgthread = threading.Thread()
-        self.bgthread.start()
-
-    def download(self, region_id, local, path):
-
-        '''Download Report in BG-Thread'''
-
-        if self.bgthread.is_alive():
-            return
-        self.bgthread = threading.Thread(target=issue_report(region_id, local, path))
-        self.bgthread.start()
-
-    def cached(self, region_id, local, path):
-
-        '''Print out cached report'''
-
-        issue_report(region_id, local, path, from_cache=True)
+    for bulletin in bulletins.bulletins:
+        bulletin.publicationTime = fix(bulletin.publicationTime)
+        bulletin.validTime.startTime = fix(bulletin.validTime.startTime)
+        bulletin.validTime.endTime = fix(bulletin.validTime.endTime)
 
 
-downloader = Downloader()
+def parse_time(value):
+    """Parses the timestamps written by pyAvaCore"""
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def is_expired(bulletin):
+    """Checks if the validity of the bulletin is over"""
+    end = bulletin.get("validTime", {}).get("endTime")
+    return bool(end) and parse_time(end) < datetime.now(timezone.utc)
+
+
+def max_danger(bulletin):
+    """Returns the highest danger level of the bulletin"""
+    return max(
+        (DangerRating.values.get(r.get("mainValue"), 0) for r in bulletin.get("dangerRatings", [])),
+        default=0,
+    )
+
+
+def select_bulletin(bulletins):
+    """
+    Selects one out of several bulletins for the same region: The current one with the highest
+    danger level, otherwise the next upcoming one, otherwise the latest expired one.
+    """
+    now = datetime.now(timezone.utc)
+
+    def start(bulletin):
+        value = bulletin.get("validTime", {}).get("startTime")
+        return parse_time(value) if value else now
+
+    not_expired = [b for b in bulletins if not is_expired(b)]
+    current = [b for b in not_expired if start(b) <= now]
+    if current:
+        return max(current, key=max_danger)
+    if not_expired:
+        first = min(start(b) for b in not_expired)
+        return max((b for b in not_expired if start(b) == first), key=max_danger)
+    return max(bulletins, key=start)
+
+
+def find_bulletin(bulletins, region_id):
+    """
+    Returns the bulletin for the micro region.
+
+    EAWS micro regions get split from time to time. If there is no exact match, sub regions
+    and then the parent region are used.
+    """
+
+    def is_match(other_id, level):
+        return (
+            other_id == region_id,
+            other_id.startswith(region_id + "-"),
+            region_id.startswith(other_id + "-"),
+        )[level]
+
+    for level in range(3):
+        matches = [
+            b
+            for b in bulletins
+            if any(is_match(r["regionID"], level) for r in b.get("regions", []) if r.get("regionID"))
+        ]
+        if matches:
+            return select_bulletin(matches)
+    return None
+
+
+def get_bulletin(region_id, locale, path, online=True):
+    """
+    Returns a JSON string with the CAAMLv6 bulletin for the region.
+
+    Keys: bulletin (None if unavailable), cached, downloaded, expired
+    """
+    lang = locale[:2].lower()
+    providers = get_providers(region_id, lang)
+    cache_dir = Path(path) / "reports"
+    cache_file = cache_dir / (providers[0].region + "_" + lang + ".json")
+
+    collection = None
+    cached = False
+    downloaded = False
+    if online:
+        try:
+            bulletins = download_bulletins(providers)
+            bulletins.customData = None  # raw data, not needed
+            normalize_times(bulletins, PROVIDER_TIMEZONES.get(get_provider_id(region_id)))
+            text = bulletins.to_json()
+            collection = json.loads(text)
+        except Exception:  # any provider/network problem: use the cache
+            logging.exception("Download failed for %s", region_id)
+        else:
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            for outdated in cache_dir.glob("*.pkl"):  # cache of app versions <= 0.9
+                outdated.unlink()
+            # keep the previous file if writing is interrupted
+            temporary = cache_file.with_suffix(".tmp")
+            temporary.write_text(text, encoding="utf-8")
+            temporary.replace(cache_file)
+            downloaded = True
+
+    if collection is None and cache_file.is_file():
+        try:
+            collection = json.loads(cache_file.read_text(encoding="utf-8"))
+            cached = True
+        except ValueError:
+            logging.exception("Unreadable cache file %s", cache_file)
+
+    bulletin = find_bulletin((collection or {}).get("bulletins", []), region_id)
+    return json.dumps(
+        {
+            "bulletin": bulletin,
+            "cached": cached,
+            "downloaded": downloaded,
+            "expired": bulletin is not None and is_expired(bulletin),
+        }
+    )

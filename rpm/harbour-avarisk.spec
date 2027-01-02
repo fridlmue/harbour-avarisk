@@ -6,11 +6,13 @@
 Name:       harbour-avarisk
 
 # >> macros
+# The Know-How pages use sailfish-components-webview-qt5, which is not available on all
+# devices. So it is no dependency, the app shows a link to the pages without it.
 # << macros
 
 Summary:    SailfishOS Client for EAWS Avalanche Bulletins
-Version:    0.9
-Release:    5
+Version:    1.0
+Release:    1
 Group:      Qt/Qt
 License:    GPL3
 URL:        https://github.com/fridlmue/harbour-avaRisk
@@ -19,12 +21,10 @@ Source100:  harbour-avarisk.yaml
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   pyotherside-qml-plugin-python3-qt5
 Requires:   qml(org.freedesktop.contextkit)
-Requires:   python3dist(six)
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Qml)
 BuildRequires:  pkgconfig(Qt5Quick)
-BuildRequires:  pkgconfig(qt5embedwidget)
 BuildRequires:  qt5-qttools-linguist
 BuildRequires:  desktop-file-utils
 
@@ -56,6 +56,8 @@ rm -rf %{buildroot}
 %qmake5_install
 
 # >> install post
+# pyAvaCore contains an executable script, which would add a dependency on /usr/bin/env
+find %{buildroot}%{_datadir}/%{name} -name '*.py' -exec chmod 644 {} +
 # << install post
 
 desktop-file-install --delete-original       \
