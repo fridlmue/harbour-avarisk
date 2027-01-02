@@ -50,10 +50,12 @@ class Processor(JsonProcessor):
             report.validTime.startTime = report.publicationTime
             report.validTime.endTime = report.publicationTime + timedelta(hours=24)
 
-            danger_rating = DangerRating()
-            danger_rating.set_mainValue_int(int(bulletin["warning_level"]))
-
-            report.dangerRatings.append(danger_rating)
+            # level 0 denotes that no danger level has been issued
+            warning_level = int(bulletin["warning_level"])
+            if warning_level:
+                report.dangerRatings.append(
+                    DangerRating().set_mainValue_int(warning_level)
+                )
 
             for warning in bulletin["warnings"]:
                 aspect_list = []

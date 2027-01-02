@@ -317,12 +317,8 @@
           "api:date": "https://static-aludes.aragon.es/bulletins/{date}/{date}_{region}_{lang}_CAAMLv6.json",
           "api:lang": [
             "en",
-            "de",
-            "it",
             "fr",
-            "es",
-            "ca",
-            "oc"
+            "es"
           ]
         }
       }
@@ -406,7 +402,7 @@
         "name": "AEMET",
         "url": {
           "es": "https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes",
-          "api": "http://www.aemet.es/xml/montana/p18tarn1.xml",
+          "api": "https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_{micro_region}.pdf",
           "mail": "mailto:gsanza@aemet.es",
           "twitter": "https://twitter.com/AEMET_Esp",
           "youtube": "https://www.youtube.com/channel/UCd-ceYPisAtCmmoZa26I-5g/feed"
@@ -495,10 +491,10 @@
       {
         "name": "IMO",
         "url": {
-          "en": "https://en.vedur.is/avalanches/forecast/",
-          "is": "https://www.vedur.is/",
-          "api": "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en",
-          "api:is": "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is",
+          "en": "https://www.vedur.is/snjoflod/en/",
+          "is": "https://www.vedur.is/snjoflod/",
+          "api": "https://www.vedur.is/snjoflod/api/avalanche/forecast/details/{micro_region}/?lang=en",
+          "api:is": "https://www.vedur.is/snjoflod/api/avalanche/forecast/details/{micro_region}/?lang=is",
           "facebook": "https://www.facebook.com/Vedurstofan",
           "twitter": "https://twitter.com/vedurstofan/"
         }

@@ -44,7 +44,7 @@ France (FR)
 Germany:
 - Bavaria (EN/DE)
 
-Iceland (EN)
+Iceland (EN/IS)
 
 Italy:
 - Aosta Valley (EN/DE/FR)
@@ -69,7 +69,7 @@ Romania
 Slovakia (SK/EN)
 
 Spain:
-- Aragon (EN/DE/FR)
+- Aragon (EN/ES/FR)
 - Catalonia (CA/ES)
 - Val d'Aran (EN/DE/FR)
 - Other regions (ES)

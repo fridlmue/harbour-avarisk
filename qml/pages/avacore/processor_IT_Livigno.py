@@ -15,6 +15,7 @@ along with pyAvaCore. If not, see <http://www.gnu.org/licenses/>.
 
 from datetime import datetime, timedelta
 import re
+from zoneinfo import ZoneInfo
 
 
 from avacore.avabulletin import (
@@ -51,6 +52,11 @@ class Processor(HtmlProcessor):
             + 1,
             day=int(time.group("day")),
         )
+        issued = re.search(r"Issue date: (\d+ [A-Z]{3} \d+ at \d+:\d+)", html)
+        if issued:
+            bulletin.publicationTime = datetime.strptime(
+                issued.group(1), "%d %b %Y at %H:%M"
+            ).replace(tzinfo=ZoneInfo("Europe/Rome"))
         delta = timedelta(days=1, seconds=-1)
         bulletin.validTime.endTime = bulletin.validTime.startTime + delta
         for match, elevation in zip(
