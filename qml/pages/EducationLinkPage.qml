@@ -61,6 +61,14 @@ Page {
                     onClicked: Qt.openUrlExternally(page.address)
                 }
             }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                wrapMode: Text.Wrap
+                color: Theme.secondaryHighlightColor
+                font.pixelSize: Theme.fontSizeSmall
+                text: qsTr("If available for your device, you can add the WebView by installing the package %1.").arg("sailfish-components-webview-qt5")
+            }
         }
     }
 }

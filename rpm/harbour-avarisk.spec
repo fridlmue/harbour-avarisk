@@ -6,20 +6,8 @@
 Name:       harbour-avarisk
 
 # >> macros
-# Needed for the Know-How pages, not installed by default since SFOS 5.3. popups and
-# pickers are not required by the main package.
-# The Jolla Store only allows Requires. Build with "--without webview" for devices
-# which don't offer these packages, the app shows a link to the pages there.
-%bcond_without webview
-%if %{with webview}
-Requires:   sailfish-components-webview-qt5
-Requires:   sailfish-components-webview-qt5-popups
-Requires:   sailfish-components-webview-qt5-pickers
-%else
-Recommends: sailfish-components-webview-qt5
-Recommends: sailfish-components-webview-qt5-popups
-Recommends: sailfish-components-webview-qt5-pickers
-%endif
+# The Know-How pages use sailfish-components-webview-qt5, which is not available on all
+# devices. So it is no dependency, the app shows a link to the pages without it.
 # << macros
 
 Summary:    SailfishOS Client for EAWS Avalanche Bulletins

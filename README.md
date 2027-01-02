@@ -88,7 +88,7 @@ United Kingdom: Scotland (EN)
 The bulletins are downloaded by [pyAvaCore](https://gitlab.com/albina-euregio/pyAvaCore), which converts them to [CAAMLv6](http://caaml.org/Schemas/BulletinEAWS/v6.0/json/CAAMLv6_BulletinEAWS.json). The region names and borders are taken from [eaws-regions](https://gitlab.com/eaws/eaws-regions). All regions supported by pyAvaCore are available in the app, so another region has to be added there first. Please create an Issue if a region is missing or not shown correctly.
 
 ## Know-How
-The Know-How pages show https://avalanche.report/education in a WebView. The website needs SailfishOS 5.2 or later (Gecko 115), the pages stay empty with older versions. The WebView is optional, the app shows the link to the page on devices without it. As the package requires the WebView by default, build it with `sfdk build -- --without webview` for devices which don't offer it (e.g. Commodore Callback 8020).
+The Know-How pages show https://avalanche.report/education in a WebView. The website needs SailfishOS 5.2 or later (Gecko 115), the pages stay empty with older versions. The WebView is optional, the app shows the link to the page on devices without it. It can be added with the package `sailfish-components-webview-qt5`, if it is available for the device.
 
 ## Translation
 

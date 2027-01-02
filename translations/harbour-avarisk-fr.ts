@@ -324,6 +324,10 @@
 <context>
     <name>EducationLinkPage</name>
     <message>
+        <source>If available for your device, you can add the WebView by installing the package %1.</source>
+        <translation>S&apos;il est disponible pour votre appareil, vous pouvez ajouter le WebView en installant le paquet %1.</translation>
+    </message>
+    <message>
         <source>This device has no WebView to show the page in the app. You can read it on another device:</source>
         <translation>Cet appareil ne dispose pas de WebView pour afficher la page dans l&apos;application. Vous pouvez la lire sur un autre appareil :</translation>
     </message>
