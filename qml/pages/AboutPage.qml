@@ -40,7 +40,7 @@ Page {
             }
 
             Label {
-                text: "avaRisk 1.0"
+                text: "avaRisk 1.0.1"
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: Theme.fontSizeExtraLarge
                 anchors {
