@@ -90,6 +90,10 @@ class BulletinProvider:
         else:
             region = ConfigRegion.of_config(
                 {
+                    "ES-CL": "ES",
+                    "ES-GU": "ES",
+                    "ES-NA": "ES",
+                    "ES-PE": "ES",
                     "NO-3016": "NO",
                     "PL-01": "PL",
                     "PL-02": "PL",

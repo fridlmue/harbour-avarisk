@@ -13,113 +13,129 @@ You should have received a copy of the GNU General Public License
 along with pyAvaCore. If not, see <http://www.gnu.org/licenses/>.
 """
 
-from datetime import datetime
-import copy
+from datetime import datetime, timedelta, timezone
+import json
 import logging
-import re
-import xml.etree.ElementTree as ET
-from zoneinfo import ZoneInfo
+from typing import Any, Dict, List
 
 from avacore.avabulletin import (
     AvaBulletin,
-    DangerRating,
     AvalancheProblem,
+    DangerRating,
+    Elevation,
     Region,
     Texts,
-    Elevation,
+    ValidTime,
 )
 from avacore.avabulletins import Bulletins
-from avacore.processor import XmlProcessor
+from avacore.processor import JsonProcessor
 
 
-class Processor(XmlProcessor):
-    def parse_xml(self, region_id, root: ET.ElementTree) -> Bulletins:
-        """
-        Processes downloaded report
-        """
-        common_report = AvaBulletin()
-        tzinfo = ZoneInfo("Atlantic/Reykjavik")
+class Processor(JsonProcessor):
+    """
+    Processor for the JSON API of https://www.vedur.is/snjoflod/en/
 
-        conditions = root.find("conditions")
-        common_report.travelAdvisory = Texts(
-            highlights=conditions.find("short_description").text,
-            comment=re.sub(r"(\<.*?\>)", "", conditions.find("full_description").text),
-        )
-        common_report.publicationTime = datetime.fromisoformat(
-            conditions.find("update_time").text
-        ).replace(tzinfo=tzinfo)
+    The API provides one forecast per region covering several days.
+    """
 
-        weather_forecast = root.find("weather_forecast")
-        common_report.weatherForecast = Texts(
-            comment=weather_forecast.find("forecast").text
-        )
-
-        reports = Bulletins()
-
-        area_forecasts = root.find("area_forecasts")
-        for area_forcast in area_forecasts.iter(tag="area_forecast"):
-            if not area_forcast.findtext("updated") or not area_forcast.findtext(
-                "danger_level_day1_code"
-            ):
-                # no forecast published for this area (e.g. off-season)
-                logging.warning(
-                    "Skipping region IS-%s: no forecast available",
-                    area_forcast.findtext("region_code", "").upper(),
-                )
+    def process_bulletin(self, region_id: str) -> Bulletins:
+        forecasts = []
+        for region in is_regions:
+            if not region.startswith(region_id):
                 continue
-            weatherForecast = Texts()
-            avalancheActivity = Texts()
-            snowpackStructure = Texts()
-            report = copy.deepcopy(common_report)
-            report.publicationTime = datetime.fromisoformat(
-                area_forcast.find("updated").text
-            ).replace(tzinfo=tzinfo)
-            report.validTime.startTime = datetime.fromisoformat(
-                area_forcast.find("valid_from").text
-            ).replace(tzinfo=tzinfo)
-            report.validTime.endTime = datetime.fromisoformat(
-                area_forcast.find("valid_until").text
-            ).replace(tzinfo=tzinfo)
-            report.regions.append(
-                Region("IS-" + area_forcast.find("region_code").text.upper())
-            )
+            url = self.url.format(micro_region=region.removeprefix("IS-"))
+            # HTTP 204 if there is no forecast (e.g. off-season)
+            data = self._fetch_url(url, {})
+            forecast = json.loads(data) if data.strip() else None
+            if not forecast:
+                logging.warning("Skipping region %s: no forecast available", region)
+                continue
+            forecasts.append(forecast)
+        self.raw_data = json.dumps(forecasts, ensure_ascii=False, indent=2)
+        self.raw_data_format = "json"
+        return self.parse_json(region_id, forecasts)
 
-            report.bulletinID = (
-                report.regions[0].regionID + "-" + report.publicationTime.isoformat()
-            )
-
-            avalancheActivity.highlights = area_forcast.find("forecast").text
-            avalancheActivity.comment = area_forcast.find("recent_avalances").text
-            snowpackStructure.highlights = area_forcast.find("snow_condition").text
-            weatherForecast.highlights = area_forcast.find("weather").text
-
-            danger_rating = DangerRating()
-            danger_rating.set_mainValue_int(
-                int(area_forcast.find("danger_level_day1_code").text)
-            )
-            report.dangerRatings.append(danger_rating)
-
-            report.weatherForecast = weatherForecast
-            report.avalancheActivity = avalancheActivity
-            report.snowpackStructure = snowpackStructure
-
-            for snow_problem in area_forcast.iter(tag="snow_problem"):
-                elevation = Elevation()
-                if snow_problem.find("height").text != "0":
-                    up_down = ">"
-                    if "Above" in snow_problem.find("height").text:
-                        up_down = "<"
-                    elevation.auto_select(up_down + snow_problem.find("height").text)
-
-                problem = AvalancheProblem()
-                problem.add_problemType(snow_problem.find("type").text.lower())
-                problem.add_aspects(
-                    snow_problem.find("aspect_from").text,
-                    snow_problem.find("aspect_to").text,
+    def parse_json(self, region_id: str, data: List[Dict[str, Any]]) -> Bulletins:
+        """
+        Builds one bulletin per region and day, since the danger level may change daily
+        """
+        bulletins = Bulletins()
+        for forecast in data:
+            publication_time = parse_time(forecast["createdAt"]).replace(microsecond=0)
+            valid_from = parse_time(forecast["validFrom"])
+            valid_to = parse_time(forecast["validTo"])
+            for day, danger in sorted(forecast["dangers"].items()):
+                start_time = parse_time(day)
+                # includes the past days, and the day of validTo
+                if not valid_from <= start_time <= valid_to:
+                    continue
+                if danger not in danger_ratings:
+                    logging.warning(
+                        "Skipping region IS-%s on %s: %s",
+                        forecast["regionId"],
+                        start_time.date(),
+                        danger,
+                    )
+                    continue
+                region = "IS-" + forecast["regionId"]
+                bulletins.append(
+                    AvaBulletin(
+                        bulletinID=f"{region}-{start_time.date()}",
+                        publicationTime=publication_time,
+                        validTime=ValidTime(
+                            startTime=start_time,
+                            endTime=start_time + timedelta(days=1, seconds=-1),
+                        ),
+                        regions=[Region(region, forecast["regionName"])],
+                        dangerRatings=[DangerRating(danger_ratings[danger])],
+                        avalancheProblems=[
+                            parse_problem(p) for p in forecast["problems"] or []
+                        ],
+                        avalancheActivity=Texts(
+                            highlights=forecast["keypoints"],
+                            comment=forecast["recentAvalanches"],
+                        ),
+                        snowpackStructure=Texts(comment=forecast["snowpack"]),
+                        weatherForecast=Texts(comment=forecast["weatherForecast"]),
+                    )
                 )
-                problem.elevation = elevation
-                report.avalancheProblems.append(problem)
+        return bulletins
 
-            reports.append(report)
 
-        return reports
+def parse_time(time: str) -> datetime:
+    # Iceland uses UTC all year
+    return datetime.fromisoformat(time[:19]).replace(tzinfo=timezone.utc)
+
+
+def parse_problem(data: Dict[str, Any]) -> AvalancheProblem:
+    problem = AvalancheProblem(
+        problemType=problem_types.get(data["type"]),
+        avalancheSize=data["size"] or None,
+        comment=data["description"] or None,
+    )
+    if data["aspectFrom"] and data["aspectTo"]:
+        problem.add_aspects(data["aspectFrom"], data["aspectTo"])
+    if data["height"] == "Above":
+        problem.elevation = Elevation(lowerBound=str(data["heightMeters"]))
+    elif data["height"] == "Below":
+        problem.elevation = Elevation(upperBound=str(data["heightMeters"]))
+    return problem
+
+
+is_regions = ["IS-SV", "IS-VN", "IS-TN", "IS-EY", "IS-AF"]
+
+danger_ratings = {
+    "Stable": "low",
+    "StableToModerate": "moderate",
+    "ModerateToPoor": "considerable",
+    "Poor": "high",
+    "Unstable": "very_high",
+}
+
+problem_types = {
+    "NewSnow": "new_snow",
+    "WindDrift": "wind_slab",
+    "WeakLayer": "persistent_weak_layers",
+    "WetSnow": "wet_snow",
+    "GlidingSnow": "gliding_snow",
+}

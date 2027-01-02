@@ -47,6 +47,13 @@ code_dir = {
 }
 
 
+TEXT_KEYS = [
+    "perill_text",
+    "text_estat_mantell",
+    "text_distribucio",
+    "text_tendencia",
+]
+
 DISTRIBUTION_URL = "https://bpa.icgc.cat/butlletigenerator/assets/Distribucio_{date}_Zona_{zone}_Situacio_{situation}.png"
 
 # Distribution diagram: 8 aspect sectors (N at top, clockwise) and 3 elevation rings,
@@ -186,6 +193,13 @@ class Processor(JsonProcessor):
             reports_ca = self._fetch_json(url_ca, headers)
             self.raw_data = raw_data
         self.danger_texts = {r["id_zona"]: r["perill_text"] for r in reports_ca}
+
+        # all texts are missing in English, use Catalan instead
+        by_zone = {r["id_zona"]: r for r in reports_ca}
+        for icgc_report in icgc_reports:
+            report_ca = by_zone.get(icgc_report["id_zona"], {})
+            for key in TEXT_KEYS:
+                icgc_report[key] = icgc_report[key] or report_ca.get(key)
 
         self.distributions = {}
         for icgc_report in icgc_reports:

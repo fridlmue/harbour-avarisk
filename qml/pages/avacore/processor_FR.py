@@ -13,6 +13,7 @@ You should have received a copy of the GNU General Public License
 along with pyAvaCore. If not, see <http://www.gnu.org/licenses/>.
 """
 
+import copy
 from datetime import datetime
 from urllib.error import HTTPError
 from urllib.request import urlopen, Request
@@ -25,6 +26,7 @@ from zoneinfo import ZoneInfo
 
 
 from avacore.avabulletin import (
+    AvalancheProblem,
     AvaBulletin,
     DangerRating,
     Region,
@@ -164,9 +166,18 @@ class Processor(XmlProcessor):
             for resume in cartoucherisque.iter(tag="RESUME"):
                 report.avalancheActivity = Texts(highlights=resume.text)
 
+        for situation in root.iter(tag="SitAvalTyp"):
+            for key in ("SAT1", "SAT2"):
+                problem_type = problem_types.get(situation.get(key))
+                if problem_type:
+                    report.avalancheProblems.append(
+                        AvalancheProblem(problemType=problem_type)
+                    )
+
         for stabilite in root.iter(tag="STABILITE"):
             for texte in stabilite.iter(tag="TEXTE"):
-                report.avalancheActivity = Texts(comment=texte.text)
+                report.avalancheActivity = report.avalancheActivity or Texts()
+                report.avalancheActivity.comment = texte.text
 
         for qualite in root.iter(tag="QUALITE"):
             for texte in qualite.iter(tag="TEXTE"):
@@ -210,7 +221,8 @@ class Processor(XmlProcessor):
                     danger_rating_pm.elevation.auto_select(risque.attrib.get("LOC1"))
                     pm_danger_ratings.append(danger_rating_pm)
                 else:
-                    pm_danger_ratings.append(am_danger_ratings[0])
+                    # copy, since validTimePeriod is changed below
+                    pm_danger_ratings.append(copy.copy(am_danger_ratings[0]))
                 if not risque.attrib.get("EVOLURISQUE2") == "":
                     pm_available = True
                     danger_rating_pm2 = DangerRating(aspects=danger_rating_pre.aspects)
@@ -220,7 +232,7 @@ class Processor(XmlProcessor):
                     danger_rating_pm2.elevation.auto_select(risque.attrib.get("LOC2"))
                     pm_danger_ratings.append(danger_rating_pm2)
                 elif len(am_danger_ratings) > 1:
-                    pm_danger_ratings.append(am_danger_ratings[1])
+                    pm_danger_ratings.append(copy.copy(am_danger_ratings[1]))
 
         report.bulletinID = (
             report.regions[0].regionID + "_" + str(report.publicationTime.isoformat())
@@ -244,6 +256,16 @@ class Processor(XmlProcessor):
 
         return reports
 
+
+# "situations avalancheuses typiques", main (SAT1) and secondary (SAT2)
+problem_types = {
+    "1": "new_snow",
+    "2": "wind_slab",
+    "3": "persistent_weak_layers",
+    "4": "wet_snow",
+    "5": "gliding_snow",
+    "6": "no_distinct_avalanche_problem",
+}
 
 fr_regions = [
     "FR-01",
